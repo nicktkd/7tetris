@@ -11,7 +11,7 @@
   color-scheme:dark;
   --bg:#2d2d31;--panel:#39373c;--panel2:#302f33;--border:#64444a;
   --burgundy:#78121B;--red:#B52A37;--white:#f7f0f1;--muted:#c3b6ba;
-  --lit:#ffe17b;--cell:min(29px,calc((100vw - 22px) / 15),calc((100dvh - 245px) / 20));
+  --lit:#ffe17b;--cell:min(29px,calc((100vw - 38px) / 15),calc((100dvh - 258px) / 20));
   --button-d:clamp(49px,calc((100vw - 24px)/5.9),70px);
 }
 *{box-sizing:border-box}
@@ -32,11 +32,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 #pause,#sound{background:#641e29;color:#fff;border:1px solid #98505a;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:750;width:32px;height:32px;border-radius:50%;flex:0 0 auto}
 #sound.muted{color:#8e8588;background:#363136;border-color:#5b494e}
 #sound svg{width:19px;height:19px;display:block}
-.game-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px;align-items:start;width:100%;min-height:0;flex:0 0 auto}
+/* Unified LCD display: playfield and HUD are parts of one framed screen. */
+.game-row{display:grid;grid-template-columns:calc(var(--cell)*10) minmax(0,1fr);gap:0;align-items:stretch;width:100%;min-height:0;flex:0 0 auto;
+  background:linear-gradient(140deg,#55565a 0%,#3c4142 60%,#393c40 100%);
+  border:2px solid #8b767c;border-radius:13px;padding:7px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 8px rgba(0,0,0,.23),0 4px 12px rgba(0,0,0,.2);
+}
 .board-column{min-width:0;display:flex;align-items:flex-start;justify-content:flex-start}
-.board-wrap{position:relative;flex:none;overflow:hidden;width:calc(var(--cell)*10 + 4px);height:calc(var(--cell)*20 + 4px);border:2px solid #8a414b;background:#18191d;border-radius:6px;box-shadow:inset 0 0 16px rgba(0,0,0,.4)}
+/* No separate board card: inset LCD grid inside the common display glass. */
+.board-wrap{position:relative;flex:none;overflow:hidden;width:calc(var(--cell)*10);height:calc(var(--cell)*20);border:0;background:#18191d;border-radius:3px 0 0 3px;box-shadow:inset 0 0 16px rgba(0,0,0,.4)}
 #board{width:calc(var(--cell)*10);height:calc(var(--cell)*20);display:block;touch-action:none}
-.side{min-width:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.7vh,15px);background:linear-gradient(180deg,#3c3a3f,#343338);border:1px solid #654950;border-radius:9px;padding:clamp(8px,1.3vh,12px) 3px 11px;min-height:calc(var(--cell)*20 + 4px)}
+/* HUD has no outer border of its own: one continuous LCD inset, subtle divider. */
+.side{min-width:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.7vh,15px);background:#292c30;
+  border:0;border-left:1px solid rgba(170,159,160,.28);border-radius:0 3px 3px 0;
+  padding:clamp(8px,1.3vh,12px) 3px 11px;min-height:calc(var(--cell)*20);
+  height:calc(var(--cell)*20);box-shadow:inset -4px 0 10px rgba(0,0,0,.11)}
 .readout{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px}
 .lcd-number{display:inline-flex;align-items:center;justify-content:center;gap:var(--lcd-gap,1px);min-height:var(--lcd-height,23px);color:var(--lit);line-height:1;white-space:nowrap;font-size:0}
 .lcd-number svg{width:var(--lcd-width,12px);height:var(--lcd-height,23px);flex:0 0 auto;display:block}
@@ -47,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 #speed,#level{--lcd-width:clamp(13px,calc(var(--cell)*.67),18px);--lcd-height:clamp(23px,calc(var(--cell)*1.25),34px);--lcd-gap:2px}
 .matrix-word{height:clamp(9px,calc(var(--cell)*.56),14px);max-width:100%;width:auto;fill:#c9b8bc;image-rendering:pixelated;display:block}
 .matrix-caption{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:3px}
-.preview-shell{width:calc(var(--cell)*4 + 8px);height:calc(var(--cell)*4 + 8px);display:grid;place-items:center;border:1px solid #73575d;border-radius:5px;background:#242327;max-width:100%}
+.preview-shell{width:calc(var(--cell)*4 + 6px);height:calc(var(--cell)*4 + 6px);display:grid;place-items:center;border:1px solid #66686a;border-radius:4px;background:#242327;max-width:100%}
 #next{width:calc(var(--cell)*4);height:calc(var(--cell)*4);display:block;max-width:100%}
 .hud-divider{height:1px;width:82%;background:#65565a;opacity:.65}
 .booster-mini{width:92%;border:1px solid #934c56;border-radius:9px;background:linear-gradient(145deg,#8b2836,#6b1b27);display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:center;min-height:45px;padding:5px 3px}
@@ -87,21 +97,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 .overlay-social-buttons .social{width:40px;height:40px}
 .overlay-discord-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:0 16px;border-radius:999px;background:#5865f2;color:#fff;border:1px solid #8a91f8;text-decoration:none;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.16)}
 .overlay-discord-link svg{width:20px;height:20px;flex:none}
-@media(min-width:530px){:root{--cell:min(29px,calc((100dvh - 245px)/20))} .info{justify-content:space-between;padding:11px 20px;min-height:74px}.slogan{text-align:left}.shell{max-width:490px}.game-row{justify-content:center}}
+@media(min-width:530px){:root{--cell:min(29px,calc((100dvh - 258px)/20))} .info{justify-content:space-between;padding:11px 20px;min-height:74px}.slogan{text-align:left}.shell{max-width:490px}}
 @media(max-height:690px){
- :root{--cell:min(29px,calc((100vw - 22px)/15),calc((100dvh - 204px)/20));--button-d:clamp(45px,calc((100dvh - 500px)*.2 + 43px),56px)}
+ :root{--cell:min(29px,calc((100vw - 38px)/15),calc((100dvh - 218px)/20));--button-d:clamp(45px,calc((100dvh - 500px)*.2 + 43px),56px)}
  .shell{gap:5px;padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:calc(env(safe-area-inset-bottom) + 3px)}
  .info{min-height:61px;padding:6px 8px;gap:6px}.slogan{font-size:clamp(12px,3.4vw,15px)}.social{width:25px;height:25px}.social svg{width:16px;height:16px}.overlay-socials{gap:10px;margin:12px 0 0}.overlay-social-block{padding:10px 10px 12px}.overlay-social-copy{font-size:11px}.overlay-discord-link{min-height:38px;padding:0 14px;font-size:12px}.overlay-social-buttons .social{width:36px;height:36px}#pause,#sound{width:27px;height:27px;font-size:16px}.info-actions{gap:5px}
- .side{gap:5px;padding:6px 2px;min-height:calc(var(--cell)*20 + 4px)}.readout{gap:2px}.hud-divider{height:1px}.matrix-caption{margin-bottom:0}.booster-mini{min-height:36px;padding:3px 2px}.booster-line{font-size:14px}.energy-bar{height:3px}
+ .side{gap:5px;padding:6px 2px;min-height:calc(var(--cell)*20)}.readout{gap:2px}.hud-divider{height:1px}.matrix-caption{margin-bottom:0}.booster-mini{min-height:36px;padding:3px 2px}.booster-line{font-size:14px}.energy-bar{height:3px}
  .controls{min-height:calc(var(--button-d)*2 + 4px)}.direction-cluster{gap:4px}
 }
-@media(max-width:350px){.shell{padding-left:5px;padding-right:5px}.game-row{gap:4px}.side{padding-left:1px;padding-right:1px}.preview-shell{width:calc(var(--cell)*4 + 4px);height:calc(var(--cell)*4 + 4px)}.slogan{letter-spacing:0}.ctrl{border-width:1.5px}}
+@media(max-width:350px){.shell{padding-left:5px;padding-right:5px}.game-row{padding:6px}.side{padding-left:1px;padding-right:1px}.preview-shell{width:calc(var(--cell)*4 + 4px);height:calc(var(--cell)*4 + 4px)}.slogan{letter-spacing:0}.ctrl{border-width:1.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <section class="game-row" aria-label="Гра і показники">
+  <section class="game-row" aria-label="Спільний LCD-екран: ігрове поле та показники">
     <div class="board-column">
       <div class="board-wrap">
         <canvas id="board" width="260" height="520" aria-label="Ігрове поле 10 на 20"></canvas>
@@ -130,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
               </section>
             </div>
           </div>
-          <div class="overlay-version" aria-label="Версія гри">version 0.13</div>
+          <div class="overlay-version" aria-label="Версія гри">version 0.15</div>
         </div>
       </div>
     </div>
