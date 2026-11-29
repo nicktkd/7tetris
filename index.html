@@ -157,58 +157,97 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* DONATE TO DETONATE / approved, untouched illustrated console shell.
-   Art reference: shell.png (853 x 1844); buttons are baked into the image.
-   CSS buttons create touch targets only, avoiding duplicates. */
+/* DONATE TO DETONATE — responsive screen geometry; version 0.16.
+   The casing is still the EXACT approved illustration (shell.png).
+   Native PNG: 853×1844. Measured rectangular LCD opening:
+   left=54, top=60, right=799, bottom=1064.
+   Board width = half LCD height; 10×20 square cells. HUD = remaining width. */
 :root { --lit:#ffe17b; }
 html,body { width:100%;height:100%;height:100dvh;margin:0; }
-body { display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a1c2d; }
+body {
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#123353;
+}
 .shell {
   box-sizing:border-box;position:relative;flex:none;display:block;
+  width:min(100vw, 46.25813449dvh);aspect-ratio:853 / 1844;
+  height:auto;max-width:none;max-height:100dvh;min-height:0;
   padding:0!important;margin:0!important;gap:0;
-  width:min(100vw, 46.25813449dvh);height:auto;aspect-ratio:853 / 1844;
-  max-width:none;min-height:0;max-height:100dvh;
   border:0;border-radius:0;box-shadow:none;
   background:#173b60 url('./shell.png') center center / 100% 100% no-repeat;
-  container-type:inline-size;
-  --cell:5.762cqw;
   overflow:hidden;
+  container-type:inline-size;
 }
-/* Screen opening: x=50..785, y=56..1040 in shell artwork. */
+/* True LCD cavity: interior ink is black from x=54..798 and y=60..1063.
+   Host reaches all four sides of the opening, not an inset approximation. */
 .screen-bezel {
-  position:absolute;left:5.8617%;top:3.0369%;width:86.1665%;height:53.3623%;
-  margin:0;padding:0!important;min-height:0;max-height:none;display:block;
-  border:0!important;border-image:none!important;
+  position:absolute;
+  left:6.33059789%;top:3.25379610%;
+  width:87.33880422%;height:54.44685466%;
+  padding:0!important;margin:0;min-height:0;max-height:none;
+  display:block;border:0!important;border-image:none!important;
   background:transparent!important;box-shadow:none!important;
+  overflow:hidden;
+  container-type:size;
 }
+/* 50cqh = 1/2 of screen height = 10 cells × (screen height / 20).
+   This is independent of the LCD width or 2fr/1fr assumptions. */
 .game-row {
   width:100%;height:100%;min-height:0;max-height:none;
-  display:grid;grid-template-columns:2fr 1fr;gap:0;
-  padding:0;margin:0;border:0;border-radius:0;
-  overflow:hidden;box-shadow:none;background:#11161b;
+  display:grid;grid-template-columns:50cqh minmax(0,1fr);
+  gap:0;padding:0;margin:0;border:0;border-radius:0;
+  overflow:hidden;box-shadow:none;background:#18191d;
 }
-.board-column { width:100%;height:100%;min-width:0;min-height:0;display:block; }
-.board-wrap { width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;box-shadow:none;border:0;border-radius:0; }
+.board-column,.board-wrap {
+  box-sizing:border-box;display:block;width:100%;height:100%;
+  min-width:0;min-height:0;overflow:hidden;
+  padding:0;margin:0;border:0;border-radius:0;box-shadow:none;
+}
 #board { width:100%;height:100%;display:block;touch-action:none; }
-.side { width:100%;height:100%;min-height:0;max-height:none;min-width:0;
+/* All HUD space belongs to the right column. Its content scales with
+   the ACTUAL remaining HUD width (cqw), rather than the shell width. */
+.side {
+  box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-height:none;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  gap:1.3cqw;padding:1.6cqw .4cqw 1cqw;
+  gap:clamp(4px,1.45cqh,13px);
+  padding:clamp(3px,1.1cqh,11px) 2% 3px;
   border:0;border-left:1px solid rgba(204,219,221,.28);border-radius:0;
   background:#282e33;box-shadow:inset -3px 0 6px rgba(0,0,0,.28);
+  container-type:inline-size;
 }
-.readout { gap:.45cqw; }
-.matrix-caption { margin-bottom:.25cqw; }
-.matrix-word { height:1.55cqw; }
-#score,#best { --lcd-width:1.60cqw;--lcd-height:3.15cqw;--lcd-gap:.18cqw; }
-#speed,#level { --lcd-width:1.99cqw;--lcd-height:3.72cqw;--lcd-gap:.22cqw; }
-.preview-shell { width:calc(var(--cell)*4 + 2px);height:calc(var(--cell)*4 + 2px);max-width:100%;border-radius:1px; }
-#next { width:calc(var(--cell)*4);height:calc(var(--cell)*4); }
-.booster-mini { min-height:0;border-radius:3px;padding:.7cqw .2cqw;gap:.4cqw; }
-.booster-line { font-size:2.6cqw; }
-#energy { --lcd-width:1.03cqw;--lcd-height:2cqw;--lcd-gap:0; }
-.energy-bar { height:3px; }
-/* Printed slogan, panel and button shapes remain in the approved image. */
-.info,.info-actions,.controls,.controls-left,.direction-cluster,.direction-row,.controls-right { display:contents!important; }
+.side .readout { width:100%;gap:clamp(2px,.4cqh,6px); }
+.side .matrix-caption { margin-bottom:0; }
+.side .matrix-word { height:clamp(6px,7.6cqw,16px); }
+.side #score,.side #best {
+  --lcd-width:clamp(5px,7.2cqw,18px);
+  --lcd-height:clamp(10px,13.4cqw,33px);
+  --lcd-gap:.7cqw;
+}
+.side #speed,.side #level {
+  --lcd-width:clamp(8px,9.7cqw,23px);
+  --lcd-height:clamp(14px,18cqw,39px);
+  --lcd-gap:1.1cqw;
+}
+.side .preview-shell {
+  box-sizing:border-box;width:82cqw;height:auto;aspect-ratio:1 / 1;
+  max-width:90%;margin:0;padding:0;
+  border-radius:1px;display:grid;place-items:center;
+}
+.side #next { display:block;width:100%;height:100%;max-width:none;aspect-ratio:1; }
+.side .hud-divider { width:82%; }
+.side .booster-mini {
+  box-sizing:border-box;width:91%;min-height:0;
+  border-radius:3px;padding:1.0cqw .5cqw;gap:.5cqw;
+}
+.side .booster-line {font-size:13cqw;gap:3cqw;}
+.side #energy {
+  --lcd-width:5.2cqw;--lcd-height:9.5cqw;--lcd-gap:.15cqw;
+}
+.side .energy-bar {height:clamp(2px,2.4cqw,4px);}
+/* Slogan, the 6 yellow buttons and their engraved symbols are in shell.png.
+   Interactive HTML buttons are invisible hit targets directly on top. */
+.info,.info-actions,.controls,.controls-left,.direction-cluster,
+.direction-row,.controls-right { display:contents!important; }
 .slogan { display:none!important; }
 .ctrl,#sound,#pause,#rotate {
   box-sizing:border-box;position:absolute;z-index:10;
@@ -218,49 +257,51 @@ body { display:flex;align-items:center;justify-content:center;overflow:hidden;ba
   transform:translate(-50%,-50%);
   background:transparent!important;box-shadow:none!important;
   color:transparent;cursor:pointer;touch-action:none;
-  -webkit-tap-highlight-color:transparent;
-  font-size:0!important;
+  -webkit-tap-highlight-color:transparent;font-size:0!important;
 }
-.ctrl svg, #sound svg, #pause svg { display:none!important; }
+.ctrl svg,#sound svg,#pause svg {display:none!important;}
 .ctrl:active,.ctrl.pressed,#pause.ctrl.micro:active,#sound.ctrl.micro:active {
   transform:translate(-50%,-50%) scale(.96);
   background:radial-gradient(circle at center,rgba(255,255,255,.21) 0%,rgba(255,255,255,.08) 55%,transparent 70%)!important;
   box-shadow:none!important;
 }
-.ctrl:focus-visible { outline:2px solid #fff6af;outline-offset:1px; }
-#left { left:18.99%;top:80.59%; }
-#right { left:49.85%;top:80.59%; }
-#drop { left:34.64%;top:88.40%; }
-#rotate { left:79.37%;top:85.08%;width:24%;height:auto; }
-#sound { left:76.67%;top:63.05%;width:9.4%;height:auto; }
-#pause { left:87.69%;top:63.05%;width:9.4%;height:auto; }
-#sound.muted { filter:none; }
+.ctrl:focus-visible {outline:2px solid #fff6af;outline-offset:1px;}
+#left   {left:18.99%;top:80.59%;}
+#right  {left:49.85%;top:80.59%;}
+#drop   {left:34.64%;top:88.40%;}
+#rotate {left:79.37%;top:85.08%;width:24%;height:auto;}
+#sound  {left:76.67%;top:63.05%;width:9.4%;height:auto;}
+#pause  {left:87.69%;top:63.05%;width:9.4%;height:auto;}
+#sound.muted {filter:none;}
 #sound.muted::after {
   content:'';position:absolute;top:49%;left:26%;width:50%;height:2px;
   transform:rotate(-47deg);border-radius:2px;background:#182332;
   box-shadow:0 1px rgba(255,232,153,.65);pointer-events:none;
 }
-/* Modal belongs ONLY to the black LCD, not the enclosure or control panel. */
-.overlay { inset:0;padding:3cqw 1.6cqw 3.5cqw;z-index:6;border-radius:0;
-  background:rgba(20,24,28,.965);backdrop-filter:none; }
-.overlay-inner { width:100%;max-width:none;min-height:0;max-height:100%;
-  overflow-y:auto;padding:1.5cqw 1.5cqw 2cqw;justify-content:safe center; }
-.overlay h1 { font-size:clamp(16px,5.5cqw,29px);margin:3px 0 5px; }
-.overlay .tag { font-size:clamp(8px,2.4cqw,12px);letter-spacing:.05em; }
-.overlay p { font-size:clamp(9px,2.5cqw,13px);margin:0 0 6px; }
-.overlay-socials { gap:1.7cqw;margin-top:2cqw; }
-.overlay-social-block { padding:1.3cqw 1.4cqw;gap:1.2cqw; }
-.overlay-social-block .overlay-social-copy { font-size:clamp(9px,2.3cqw,12px); }
-.overlay-social-buttons { gap:2cqw; }
-.overlay-social-buttons .social { width:9cqw;height:9cqw;max-width:40px;max-height:40px; }
-.overlay-discord-link { min-height:8cqw;font-size:clamp(10px,2.6cqw,13px); }
-.overlay-version { bottom:0.7cqw;font-size:clamp(9px,2cqw,11px); }
-.start { min-height:8cqw;padding:1.5cqw 4cqw;font-size:clamp(11px,2.85cqw,15px); }
+/* Intro, pause and game-over modals occupy the COMPLETE LCD cavity. */
+.overlay {
+  inset:0;padding:3cqw 1.6cqw 3.5cqw;z-index:6;
+  border-radius:0;background:rgba(20,24,28,.965);backdrop-filter:none;
+}
+.overlay-inner {width:100%;max-width:none;min-height:0;max-height:100%;
+  overflow-y:auto;padding:1.5cqw 1.5cqw 2cqw;justify-content:safe center;}
+.overlay h1 {font-size:clamp(16px,5.5cqw,29px);margin:3px 0 5px;}
+.overlay .tag {font-size:clamp(8px,2.4cqw,12px);letter-spacing:.05em;}
+.overlay p {font-size:clamp(9px,2.5cqw,13px);margin:0 0 6px;}
+.overlay-socials {gap:1.7cqw;margin-top:2cqw;}
+.overlay-social-block {padding:1.3cqw 1.4cqw;gap:1.2cqw;}
+.overlay-social-block .overlay-social-copy {font-size:clamp(9px,2.3cqw,12px);}
+.overlay-social-buttons {gap:2cqw;}
+.overlay-social-buttons .social {width:9cqw;height:9cqw;max-width:40px;max-height:40px;}
+.overlay-discord-link {min-height:8cqw;font-size:clamp(10px,2.6cqw,13px);}
+.overlay-version {bottom:.7cqw;font-size:clamp(9px,2cqw,11px);}
+.start {min-height:8cqw;padding:1.5cqw 4cqw;font-size:clamp(11px,2.85cqw,15px);}
+/* Viewport height does not affect individual cell geometry or cause HUD overflow. */
 @media (max-height:700px) {
-  .side { gap:1.3cqw;padding:1.6cqw .4cqw 1cqw; }
-  .overlay-socials { gap:1.7cqw;margin-top:2cqw; }
-  .overlay-social-block { padding:1.3cqw 1.4cqw;gap:1.2cqw; }
-  .overlay-social-block .overlay-social-copy { font-size:clamp(9px,2.3cqw,12px); }
+  .side {gap:clamp(4px,1.45cqh,13px);padding:clamp(3px,1.1cqh,11px) 2% 3px;}
+  .overlay-socials {gap:1.7cqw;margin-top:2cqw;}
+  .overlay-social-block {padding:1.3cqw 1.4cqw;gap:1.2cqw;}
+  .overlay-social-block .overlay-social-copy {font-size:clamp(9px,2.3cqw,12px);}
 }
 </style>
 </head>
@@ -788,7 +829,7 @@ body { display:flex;align-items:center;justify-content:center;overflow:hidden;ba
     }
     let cw=260,ch=520,unit=26;
     function resize(){
-      const rect=canvas.getBoundingClientRect();cw=rect.width;ch=rect.height;unit=cw/COLS;
+      const rect=canvas.getBoundingClientRect();cw=rect.width;ch=rect.height;unit=ch/ROWS;
       if(cw>0){const pw=nextCanvas.getBoundingClientRect().width;setupCanvas(canvas,ctx,cw,ch);setupCanvas(nextCanvas,nctx,pw,pw);drawNext();draw();}
     }
     function square(c,x,y,size,color,alpha=1){
@@ -952,6 +993,13 @@ body { display:flex;align-items:center;justify-content:center;overflow:hidden;ba
     window.addEventListener('resize',resize);
     grid=emptyGrid();preview=nextType();active=piece(preview);
     updateHud();resize();
+    // Repaint when the LCD itself changes size (orientation, viewport bars,
+    // browser resizing or a future shell layout change).
+    if ('ResizeObserver' in window) {
+      const observer=new ResizeObserver(()=>resize());
+      observer.observe(document.querySelector('.screen-bezel'));
+      observer.observe(nextCanvas);
+    }
   })();
   </script>
 </body></html>
