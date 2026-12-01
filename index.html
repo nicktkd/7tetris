@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#112F4E">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DONATE TO DETONATE">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>DONATE TO DETONATE — ДШВ</title>
 <style>
 
@@ -157,7 +161,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* DONATE TO DETONATE — responsive screen geometry; version 0.16.
+/* DONATE TO DETONATE — responsive screen geometry; version 0.17.
    The casing is still the EXACT approved illustration (shell.png).
    Native PNG: 853×1844. Measured rectangular LCD opening:
    left=54, top=60, right=799, bottom=1064.
@@ -234,6 +238,15 @@ body {
   border-radius:1px;display:grid;place-items:center;
 }
 .side #next { display:block;width:100%;height:100%;max-width:none;aspect-ratio:1; }
+.side .mascot-shell{
+  box-sizing:border-box;width:84cqw;height:auto;aspect-ratio:1 / 1;
+  max-width:92%;margin:0;padding:0;
+  display:grid;place-items:center;
+}
+.side #hud-mascot{
+  display:block;width:100%;height:100%;max-width:none;aspect-ratio:1;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+}
 .side .hud-divider { width:82%; }
 .side .booster-mini {
   box-sizing:border-box;width:91%;min-height:0;
@@ -303,6 +316,36 @@ body {
   .overlay-social-block {padding:1.3cqw 1.4cqw;gap:1.2cqw;}
   .overlay-social-block .overlay-social-copy {font-size:clamp(9px,2.3cqw,12px);}
 }
+/* The iPhone installation hint is visible only in browser mode on intro/over. */
+.ios-install-hint{color:#e2d5c6;font-size:clamp(9px,2.2cqw,12px)!important;line-height:1.3;margin:6px 2px 2px!important;}
+.ios-install-hint[hidden]{display:none!important;}
+
+/* Dedicated fullscreen control: a quiet LCD utility button, not another physical control. */
+#fullscreen-toggle {
+  position:absolute;right:5px;bottom:6px;z-index:9;
+  display:grid;place-items:center;
+  width:clamp(28px,8.8cqw,37px);height:clamp(28px,8.8cqw,37px);
+  padding:4px;border-radius:6px;
+  background:rgba(39,46,53,.92);color:#eed8a2;
+  border:1px solid rgba(213,215,207,.56);
+  box-shadow:0 1px 3px rgba(0,0,0,.4);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#fullscreen-toggle svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter;}
+#fullscreen-toggle .fs-exit{display:none;}
+#fullscreen-toggle[aria-pressed="true"] .fs-enter{display:none;}
+#fullscreen-toggle[aria-pressed="true"] .fs-exit{display:block;}
+#fullscreen-toggle:active{background:rgba(92,73,57,.95);transform:translateY(1px);}
+#fullscreen-notice {
+  position:absolute;z-index:9;right:calc(clamp(28px,8.8cqw,37px) + 11px);bottom:6px;
+  max-width:72%;padding:6px 8px;border-radius:6px;
+  background:#272b31;color:#f5e5c7;border:1px solid #88785e;
+  box-shadow:0 2px 8px rgba(0,0,0,.5);
+  font-size:clamp(10px,2.6cqw,12px);line-height:1.3;text-align:left;
+  pointer-events:none;
+}
+#fullscreen-notice[hidden]{display:none!important;}
 </style>
 </head>
 <body>
@@ -320,6 +363,7 @@ body {
       <div class="hud-divider"></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 47 7" role="img" aria-label="HI-SCORE"><rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="28" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="31" y="0" width="1" height="1"/><rect x="32" y="0" width="1" height="1"/><rect x="33" y="0" width="1" height="1"/><rect x="30" y="1" width="1" height="1"/><rect x="34" y="1" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="36" y="0" width="1" height="1"/><rect x="37" y="0" width="1" height="1"/><rect x="38" y="0" width="1" height="1"/><rect x="39" y="0" width="1" height="1"/><rect x="36" y="1" width="1" height="1"/><rect x="40" y="1" width="1" height="1"/><rect x="36" y="2" width="1" height="1"/><rect x="40" y="2" width="1" height="1"/><rect x="36" y="3" width="1" height="1"/><rect x="37" y="3" width="1" height="1"/><rect x="38" y="3" width="1" height="1"/><rect x="39" y="3" width="1" height="1"/><rect x="36" y="4" width="1" height="1"/><rect x="38" y="4" width="1" height="1"/><rect x="36" y="5" width="1" height="1"/><rect x="39" y="5" width="1" height="1"/><rect x="36" y="6" width="1" height="1"/><rect x="40" y="6" width="1" height="1"/><rect x="42" y="0" width="1" height="1"/><rect x="43" y="0" width="1" height="1"/><rect x="44" y="0" width="1" height="1"/><rect x="45" y="0" width="1" height="1"/><rect x="46" y="0" width="1" height="1"/><rect x="42" y="1" width="1" height="1"/><rect x="42" y="2" width="1" height="1"/><rect x="42" y="3" width="1" height="1"/><rect x="43" y="3" width="1" height="1"/><rect x="44" y="3" width="1" height="1"/><rect x="45" y="3" width="1" height="1"/><rect x="42" y="4" width="1" height="1"/><rect x="42" y="5" width="1" height="1"/><rect x="42" y="6" width="1" height="1"/><rect x="43" y="6" width="1" height="1"/><rect x="44" y="6" width="1" height="1"/><rect x="45" y="6" width="1" height="1"/><rect x="46" y="6" width="1" height="1"/></svg></div><div id="best" class="lcd-number" aria-label="Рекорд: 000000">000000</div></div>
       <div class="preview-shell"><canvas id="next" width="100" height="100" aria-label="Наступна фігура"></canvas></div>
+      <div class="mascot-shell"><canvas id="hud-mascot" width="128" height="128" role="img" aria-label="Єнот HUD: радісний стан"></canvas></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 29 7" role="img" aria-label="SPEED"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="28" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/></svg></div><div id="speed" class="lcd-number" aria-label="Швидкість">01</div></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 29 7" role="img" aria-label="LEVEL"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/></svg></div><div id="level" class="lcd-number" aria-label="Рівень">01</div></div>
       <button type="button" id="laser" class="booster-mini" title="Лазер — очистити найнижчий зайнятий ряд (100 енергії)" aria-label="Використати лазер">
@@ -333,6 +377,7 @@ body {
             <h1 id="overlay-title">Готовий<br>зіграти?</h1>
             <p id="overlay-message">Збирай лінії, спресовуй техніку та заряджай лазер.</p>
             <button class="start" id="overlay-action" type="button">Почати гру</button>
+            <p id="ios-install-hint" class="ios-install-hint" hidden>На iPhone повний екран: Safari → Поділитися → На початковий екран. Потім відкрий гру з іконки.</p>
             <div class="extra" id="overlay-extra">Торкнись поля, щоб обернути фігуру</div>
             <div class="overlay-socials" id="overlay-socials" aria-label="Посилання фонду">
               <section class="overlay-social-block" aria-label="Соцмережі фонду">
@@ -352,9 +397,14 @@ body {
               </section>
             </div>
           </div>
-          <div class="overlay-version" aria-label="Версія гри">version 0.16</div>
+          <div class="overlay-version" aria-label="Версія гри">version 0.17</div>
         </div>
   </section>
+  <button id="fullscreen-toggle" type="button" aria-label="На весь екран" aria-pressed="false" title="На весь екран">
+    <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6"/></svg>
+    <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6V3 M21 9h-6V3 M3 15h6v6 M21 15h-6v6"/></svg>
+  </button>
+  <div id="fullscreen-notice" role="status" aria-live="polite" hidden></div>
   </div>
   <header class="info" aria-label="Інформаційний блок">
     <div class="slogan">ДОПОМАГАЙ ДШВ ЛІКВІДУВАТИ ВОРОЖУ ТЕХНІКУ</div>
@@ -390,6 +440,11 @@ body {
     spriteAtlas.onload=()=>{spriteAtlasReady=true;drawNext();draw();};
     spriteAtlas.onerror=()=>{spriteAtlasReady=false;console.warn('DONATE TO DETONATE: atlas not available; using color fallback.');};
     spriteAtlas.src='./atlas.png';
+    const hudMascotAtlas=new Image();
+    let hudMascotReady=false;
+    hudMascotAtlas.onload=()=>{hudMascotReady=true;drawHudMascot(true);};
+    hudMascotAtlas.onerror=()=>{hudMascotReady=false;console.warn('DONATE TO DETONATE: HUD mascot atlas not available.');};
+    hudMascotAtlas.src='./hud_raccoon_atlas.png';
     const SHAPES={
       I:[[0,1],[1,1],[2,1],[3,1]],
       O:[[1,0],[2,0],[1,1],[2,1]],
@@ -448,8 +503,43 @@ body {
       el.setAttribute('data-value',raw);
     }
 
+    function getOccupiedHeightRatio(){
+      let topRow=ROWS;
+      if(Array.isArray(grid)){
+        for(let y=0;y<ROWS;y++){
+          if(grid[y]&&grid[y].some(Boolean)){topRow=Math.min(topRow,y);break;}
+        }
+      }
+      if((state==='playing'||state==='paused')&&active&&Array.isArray(active.points)){
+        for(const [cx,cy] of active.points){
+          const x=active.x+cx, y=active.y+cy;
+          if(x>=0&&x<COLS&&y>=0&&y<ROWS)topRow=Math.min(topRow,y);
+        }
+      }
+      if(topRow===ROWS)return 0;
+      return (ROWS-topRow)/ROWS;
+    }
+    function getHudMoodIndex(){
+      const ratio=getOccupiedHeightRatio();
+      if(ratio<=0.25)return 0;
+      if(ratio<=0.5)return 1;
+      return 2;
+    }
+    function drawHudMascot(force=false){
+      if(!mctx||!hudMascotCanvas)return;
+      mctx.imageSmoothingEnabled=false;
+      mctx.clearRect(0,0,hudMascotCanvas.width,hudMascotCanvas.height);
+      const mood=getHudMoodIndex();
+      const labels=['Єнот HUD: радісний стан','Єнот HUD: занепокоєний стан','Єнот HUD: злий стан'];
+      hudMascotCanvas.setAttribute('aria-label',labels[mood]||labels[0]);
+      if(!hudMascotReady)return;
+      const sx=mood*128;
+      mctx.drawImage(hudMascotAtlas,sx,0,128,128,0,0,128,128);
+    }
+
     const canvas=$('board'),ctx=canvas.getContext('2d');
     const nextCanvas=$('next'),nctx=nextCanvas.getContext('2d');
+    const hudMascotCanvas=$('hud-mascot'),mctx=hudMascotCanvas?hudMascotCanvas.getContext('2d'):null;
     let grid,active,bag=[],preview,score=0,lines=0,level=1,energy=100,best=0;
     let state='intro',lastTime=0,fallAccumulator=0,frameId=0;
     let cancelDropPress=()=>{};
@@ -457,6 +547,70 @@ body {
     try{best=Number(localStorage.getItem('stack_best_v1'))||0;}catch(e){}
     renderLCD('best',best);
     $('overlay-socials').hidden=false;
+
+    // Safari on iPhone does not expose reliable element fullscreen for this game.
+    // Adding the site to Home Screen enables standalone app presentation instead.
+    const installedWebApp=window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone===true;
+    const isIPhone=/(iPhone|iPod)/i.test(navigator.userAgent);
+    const iosInstallHint=$('ios-install-hint');
+    if(iosInstallHint) iosInstallHint.hidden=!(isIPhone&&!installedWebApp);
+    // Only a direct click on the fullscreen icon triggers this browser action.
+    // iPhone Safari cannot reliably fullscreen arbitrary HTML elements.
+    const fullscreenButton=$('fullscreen-toggle');
+    const fullscreenNotice=$('fullscreen-notice');
+    const isFullscreen=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+    function fullscreenMessage(message){
+      fullscreenNotice.textContent=message;
+      fullscreenNotice.hidden=false;
+    }
+    function syncFullscreenButton(){
+      const active=isFullscreen()||installedWebApp;
+      fullscreenButton.setAttribute('aria-pressed',String(active));
+      fullscreenButton.setAttribute('aria-label',active?'Вийти з повного екрана':'На весь екран');
+      fullscreenButton.title=active?'Повний екран увімкнено':'На весь екран';
+    }
+    function toggleFullscreen(){
+      fullscreenNotice.hidden=true;
+      if(isFullscreen()){
+        const exit=document.exitFullscreen||document.webkitExitFullscreen;
+        if(typeof exit!=='function')return;
+        try{
+          const done=exit.call(document);
+          if(done&&typeof done.then==='function')done.then(syncFullscreenButton,()=>fullscreenMessage('Не вдалося вийти з повного екрана.'));
+          else syncFullscreenButton();
+        }catch(e){fullscreenMessage('Не вдалося вийти з повного екрана.');}
+        return;
+      }
+      if(installedWebApp){
+        fullscreenMessage('Гру вже відкрито як окремий застосунок без панелей Safari.');
+        return;
+      }
+      const target=document.documentElement;
+      const request=target.requestFullscreen||target.webkitRequestFullscreen;
+      if(typeof request!=='function'||document.fullscreenEnabled===false){
+        fullscreenMessage(isIPhone
+          ? 'На iPhone: Safari → Поділитися → На початковий екран. Потім відкрий гру з іконки.'
+          : 'Цей браузер не підтримує повний екран для вебгри.');
+        return;
+      }
+      try{
+        const done=request.call(target);
+        if(done&&typeof done.then==='function')done.then(syncFullscreenButton,()=>fullscreenMessage(isIPhone
+          ? 'На iPhone відкрий гру через «На початковий екран» у Safari.'
+          : 'Браузер не дозволив увімкнути повний екран.'));
+        else syncFullscreenButton();
+      }catch(e){
+        fullscreenMessage(isIPhone
+          ? 'На iPhone відкрий гру через «На початковий екран» у Safari.'
+          : 'Браузер не дозволив увімкнути повний екран.');
+      }
+    }
+    fullscreenButton.addEventListener('click',toggleFullscreen);
+    document.addEventListener('fullscreenchange',syncFullscreenButton);
+    document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
+    syncFullscreenButton();
 
     // All sound effects are synthesized locally. No MP3, fonts, or extra network assets.
     let audioContext=null,masterGain=null,compressor=null,noiseBuffer=null;
@@ -720,6 +874,7 @@ body {
       $('energy-fill').style.width=energy+'%';
       $('laser').disabled=state!=='playing'||energy<POWER_COST||!grid.some(row=>row.some(Boolean));
       $('pause').textContent=state==='paused'?'▶':'Ⅱ';
+      drawHudMascot();
     }
     function move(dx,dy){
       if(state!=='playing')return false;
@@ -800,6 +955,7 @@ body {
       $('overlay-tag').textContent=tag;$('overlay-title').textContent=title;
       $('overlay-message').textContent=message;$('overlay-action').textContent=action;
       $('overlay-extra').textContent=extra;
+      if(iosInstallHint)iosInstallHint.hidden=!(isIPhone&&!installedWebApp&&showSocials);
       $('overlay-socials').hidden=!showSocials;
       $('overlay').classList.remove('hidden');
     }
@@ -904,7 +1060,10 @@ body {
       if(soundEnabled){unlockAudio();sound('rotate');}
       updateSoundButton();
     });
-    $('overlay-action').addEventListener('click',()=>{if(state==='paused')pause();else start();});
+    $('overlay-action').addEventListener('click',()=>{
+      fullscreenNotice.hidden=true;
+      if(state==='paused')pause();else start();
+    });
     $('pause').addEventListener('click',()=>{if(state==='playing'||state==='paused')pause();});
     $('rotate').addEventListener('click',rotate);
     // Two-stage DOWN button:
