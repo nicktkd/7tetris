@@ -346,10 +346,70 @@ body {
   pointer-events:none;
 }
 #fullscreen-notice[hidden]{display:none!important;}
+
+/* Installed/fullscreen mode. Browser mode above remains unchanged. Keep the steel
+   enclosure edge-to-edge and reserve the unavoidable system status region INSIDE
+   the bezel, rather than shrinking the whole handheld into a browser-like card.
+   Only applies when the installed app really gets an edge-to-edge viewport. */
+:root {
+  --app-safe-top:max(env(safe-area-inset-top, 0px), var(--pwa-safe-top-fallback, 0px));
+  --app-safe-bottom:max(env(safe-area-inset-bottom, 0px), var(--pwa-safe-bottom-fallback, 0px));
+}
+html,body{height:100%;height:100dvh;}
+body{
+  box-sizing:border-box;width:100%;height:100dvh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#173b60;
+}
+.shell{
+  width:min(100vw,46.25813449dvh);max-width:none;
+  height:auto;max-height:100dvh;aspect-ratio:853 / 1844;
+}
+/* The metal bridge fills the original LCD's upper segment in the status bar zone.
+   The screen below retains the EXACT same lower edge, and its 10x20 cell geometry. */
+.ios-metal-header{display:none;}
+html.app-immersive body{padding:0;}
+html.app-immersive .shell{width:min(100vw,46.25813449dvh);max-width:none;max-height:100dvh;}
+html.app-edge-status .ios-metal-header{
+  display:block;position:absolute;z-index:1;
+  left:6.33059789%;width:87.33880422%;
+  top:3.25379610%;
+  height:max(0px,calc(max(3.25379610%,calc(var(--app-safe-top) + 10px)) - 3.25379610%));
+  background:linear-gradient(180deg,#1b344a 0%,#1d3a54 48%,#275174 85%,#427295 96%,#172b3d 100%);
+  box-shadow:inset 0 5px 9px rgba(0,0,0,.28),inset 2px 0 2px rgba(95,146,180,.32),inset -2px 0 2px rgba(5,15,30,.4);
+  border-bottom:2px solid #7895a8;pointer-events:none;
+}
+html.app-edge-status .screen-bezel{
+  top:max(3.25379610%,calc(var(--app-safe-top) + 10px));
+  height:calc(57.70065076% - max(3.25379610%,calc(var(--app-safe-top) + 10px)));
+  z-index:2;
+}
+/* The smaller LCD height gains HUD width. Bound each portrait by available
+   HEIGHT too, preventing the lower score/booster from being clipped. */
+html.app-edge-status .side{
+  gap:clamp(2px,.85cqh,7px);
+  padding:clamp(2px,.75cqh,7px) 2% 2px;
+}
+html.app-edge-status .side .preview-shell{width:min(82cqw,20cqh);}
+html.app-edge-status .side .mascot-shell{width:min(84cqw,20cqh);}
+html.app-edge-status .side .readout{gap:2px;}
+html.app-edge-status .side #score,
+html.app-edge-status .side #best{
+  --lcd-width:clamp(5px,min(7cqw,2.15cqh),17px);
+  --lcd-height:clamp(10px,min(13cqw,4.1cqh),29px);
+}
+html.app-edge-status .side #speed,
+html.app-edge-status .side #level{
+  --lcd-width:clamp(7px,min(9cqw,2.6cqh),21px);
+  --lcd-height:clamp(13px,min(17cqw,5cqh),34px);
+}
+html.app-edge-status .side .matrix-word{height:clamp(7px,min(7.6cqw,2cqh),14px);}
+html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
 </style>
 </head>
 <body>
 <main class="shell">
+  <div class="ios-metal-header" aria-hidden="true"></div>
   <div class="screen-bezel">
   <section class="game-row" aria-label="Спільний LCD-екран: ігрове поле та показники">
     <div class="board-column">
@@ -548,18 +608,62 @@ body {
       window.matchMedia('(display-mode: fullscreen)').matches ||
       window.navigator.standalone===true;
     const isIPhone=/(iPhone|iPod)/i.test(navigator.userAgent);
+    // Two visual modes share one game engine and one set of assets:
+    // - browser mode: the original shell geometry, no metal bridging;
+    // - installed PWA / Fullscreen API: immersive mode. On an edge-to-edge iPhone
+    //   a steel bridge replaces ONLY the topmost LCD area under system chrome.
+    // Some iOS standalone PWAs already start BELOW the safe area. Detect this
+    // before bridging so the status-area offset cannot be applied twice.
+    const fullscreenIsActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+    function readSafeInsets(){
+      const probe=document.createElement('div');
+      probe.style.cssText='position:fixed;left:-100px;top:-100px;padding-top:env(safe-area-inset-top, 0px);padding-bottom:env(safe-area-inset-bottom, 0px);visibility:hidden;pointer-events:none;';
+      document.body.appendChild(probe);
+      const style=getComputedStyle(probe);
+      const top=parseFloat(style.paddingTop)||0;
+      const bottom=parseFloat(style.paddingBottom)||0;
+      probe.remove();
+      return {top,bottom};
+    }
+    function syncLayoutMode(){
+      const immersive=installedWebApp||fullscreenIsActive()||
+        window.matchMedia('(display-mode: standalone)').matches||
+        window.matchMedia('(display-mode: fullscreen)').matches;
+      document.documentElement.classList.toggle('app-immersive',immersive);
+      // Only edge-to-edge iPhone displays require metal behind the clock/island.
+      // Ordinary browser tabs and already-inset PWA viewports retain the
+      // original LCD bounds and get NO new top spacing.
+      let needsBridge=false;
+      if(immersive&&isIPhone){
+        const {top,bottom}=readSafeInsets();
+        const screenHeight=Math.max(screen.width,screen.height);
+        const screenWidth=Math.min(screen.width,screen.height);
+        const portrait=window.innerHeight>window.innerWidth&&screenHeight/screenWidth>1.7;
+        const edgeToEdge=window.innerHeight>=screenHeight*.965;
+        needsBridge=portrait&&edgeToEdge;
+        const fallbackStatusHeight=screenHeight/screenWidth<1.9?'24px':'59px';
+        document.documentElement.style.setProperty('--pwa-safe-top-fallback',needsBridge&&top<8?fallbackStatusHeight:'0px');
+        document.documentElement.style.setProperty('--pwa-safe-bottom-fallback',needsBridge&&bottom<8?'24px':'0px');
+      }else{
+        document.documentElement.style.removeProperty('--pwa-safe-top-fallback');
+        document.documentElement.style.removeProperty('--pwa-safe-bottom-fallback');
+      }
+      document.documentElement.classList.toggle('app-edge-status',needsBridge);
+    }
+    syncLayoutMode();
     const iosInstallHint=$('ios-install-hint');
     if(iosInstallHint) iosInstallHint.hidden=!(isIPhone&&!installedWebApp);
     // Only a direct click on the fullscreen icon triggers this browser action.
     // iPhone Safari cannot reliably fullscreen arbitrary HTML elements.
     const fullscreenButton=$('fullscreen-toggle');
     const fullscreenNotice=$('fullscreen-notice');
-    const isFullscreen=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+    const isFullscreen=fullscreenIsActive;
     function fullscreenMessage(message){
       fullscreenNotice.textContent=message;
       fullscreenNotice.hidden=false;
     }
     function syncFullscreenButton(){
+      syncLayoutMode();
       const active=isFullscreen()||installedWebApp;
       fullscreenButton.setAttribute('aria-pressed',String(active));
       fullscreenButton.setAttribute('aria-label',active?'Вийти з повного екрана':'На весь екран');
@@ -604,6 +708,11 @@ body {
     fullscreenButton.addEventListener('click',toggleFullscreen);
     document.addEventListener('fullscreenchange',syncFullscreenButton);
     document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
+    for(const query of ['(display-mode: standalone)','(display-mode: fullscreen)']){
+      const media=window.matchMedia(query);
+      if(media.addEventListener)media.addEventListener('change',syncFullscreenButton);
+      else if(media.addListener)media.addListener(syncFullscreenButton);
+    }
     syncFullscreenButton();
 
     // All sound effects are synthesized locally. No MP3, fonts, or extra network assets.
@@ -1143,7 +1252,7 @@ body {
       }
     });
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});
-    window.addEventListener('resize',resize);
+    window.addEventListener('resize',()=>{syncLayoutMode();resize();});
     grid=emptyGrid();preview=nextType();active=piece(preview);
     updateHud();resize();
     // Repaint when the LCD itself changes size (orientation, viewport bars,
