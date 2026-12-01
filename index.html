@@ -503,21 +503,15 @@ body {
       el.setAttribute('data-value',raw);
     }
 
+    // HUD reacts exclusively to locked blocks already in the grid.
+    // The currently falling piece, including its ghost projection, must not
+    // affect the raccoon's mood until the piece locks in place.
     function getOccupiedHeightRatio(){
-      let topRow=ROWS;
-      if(Array.isArray(grid)){
-        for(let y=0;y<ROWS;y++){
-          if(grid[y]&&grid[y].some(Boolean)){topRow=Math.min(topRow,y);break;}
-        }
+      if(!Array.isArray(grid))return 0;
+      for(let y=0;y<ROWS;y++){
+        if(grid[y]&&grid[y].some(Boolean))return (ROWS-y)/ROWS;
       }
-      if((state==='playing'||state==='paused')&&active&&Array.isArray(active.points)){
-        for(const [cx,cy] of active.points){
-          const x=active.x+cx, y=active.y+cy;
-          if(x>=0&&x<COLS&&y>=0&&y<ROWS)topRow=Math.min(topRow,y);
-        }
-      }
-      if(topRow===ROWS)return 0;
-      return (ROWS-topRow)/ROWS;
+      return 0;
     }
     function getHudMoodIndex(){
       const ratio=getOccupiedHeightRatio();
