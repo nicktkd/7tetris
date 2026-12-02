@@ -1,0 +1,38 @@
+DONATE TO DETONATE — v0.18
+
+Основа: v0.17 DUAL_LAYOUT, збережені корпус, кнопки, PWA-режим та графіка техніки.
+
+Зміни:
+1. Єнот HUD: 4 анімовані стани × 6 кадрів, 6 FPS.
+   IDLE: постійний цикл у грі.
+   WORRIED: реакція 1 с при приземленні фігури на висоті 25–50% поля.
+   ANGRY: реакція 1 с при приземленні на висоті 50–100% поля.
+   HAPPY: реакція 1 с на очищення ряду після приземлення або лазером.
+2. Висота визначається за найвищою клітинкою щойно приземленої фігури, від низу поля.
+3. HAPPY має пріоритет над WORRIED/ANGRY; після реакції — IDLE.
+4. При паузі кадр анімації зупиняється.
+5. Повідомлення про повноекранний режим приховується автоматично через 2,5 секунди.
+6. Позначення версії змінено з 0.17 на 0.18.
+
+Встановлення на GitHub Pages: розмістити всі файли з архіву в корені репозиторію.
+Нова графіка знаходиться у файлі raccoon_anim_atlas.png.
+Попередній hud_raccoon_atlas.png більше не використовується, його можна видалити з репозиторію.
+
+Перевірки: тестове середовище Chromium (мобільний екран, імітація встановленої PWA), 
+синтаксис JavaScript, події WORRIED/ANGRY/HAPPY, очищення лазером,
+заморожування на паузі та автоматичне приховування повідомлення — пройдено.
+На фізичному iPhone цей білд ще не перевірявся.
+
+Уточнення білду v0.18 (кнопка вниз):
+- Прискорене опускання після утримання 150 мс (було 195 мс).
+- Миттєве скидання фігури після утримання 400 мс (було 650 мс).
+- Перший крок прискорення відбувається на позначці 150 мс; подальші кроки — кожні 90 мс.
+- Коротке натискання і правило незастосування старого утримання до нової фігури без змін.
+
+DUAL SHELL PATCH (version remains 0.18)
+- Browser: original shell.png 853 x 1844, LCD x54..798, y60..1063.
+- Installed PWA / Fullscreen API: exact user-supplied shell-fullscreen.png RGBA 853 x 1844, LCD x54..798, y163..1063.
+- Switches backgrounds and LCD bounds automatically when entering/leaving fullscreen.
+- All button hit targets and hardware artwork remain fixed.
+- Removed the old CSS-generated upper metal strip (already baked into fullscreen PNG).
+- Retained the drop hold thresholds 150ms / 400ms, mascot animations and 2.5s fullscreen message timeout.

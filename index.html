@@ -161,11 +161,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* DONATE TO DETONATE — responsive screen geometry; version 0.17.
-   The casing is still the EXACT approved illustration (shell.png).
-   Native PNG: 853×1844. Measured rectangular LCD opening:
-   left=54, top=60, right=799, bottom=1064.
-   Board width = half LCD height; 10×20 square cells. HUD = remaining width. */
+/* DONATE TO DETONATE v0.18 — two user-approved 853×1844 PNG shells.
+   Browser shell: ./shell.png — LCD x54..798, y60..1063.
+   Fullscreen/PWA shell: ./shell-fullscreen.png — LCD x54..798, y163..1063.
+   Both have identical button centers, same LCD bottom and 10×20 board.
+   Every LCD is laid out from its own exact opening, not a painted CSS extension. */
 :root { --lit:#ffe17b; }
 html,body { width:100%;height:100%;height:100dvh;margin:0; }
 body {
@@ -347,69 +347,42 @@ body {
 }
 #fullscreen-notice[hidden]{display:none!important;}
 
-/* Installed/fullscreen mode. Browser mode above remains unchanged. Keep the steel
-   enclosure edge-to-edge and reserve the unavoidable system status region INSIDE
-   the bezel, rather than shrinking the whole handheld into a browser-like card.
-   Only applies when the installed app really gets an edge-to-edge viewport. */
-:root {
-  --app-safe-top:max(env(safe-area-inset-top, 0px), var(--pwa-safe-top-fallback, 0px));
-  --app-safe-bottom:max(env(safe-area-inset-bottom, 0px), var(--pwa-safe-bottom-fallback, 0px));
+/* Fullscreen/installed PWA: switch to the exact uploaded RGBA PNG.
+   This shell already contains the upper steel/blue safe-area extension.
+   DO NOT paint a separate CSS metal header over it. The screen's lower edge
+   is identical to the browser shell, while the top advances from y=60 to 163. */
+html.app-immersive .shell {
+  background-image:url('./shell-fullscreen.png');
 }
-html,body{height:100%;height:100dvh;}
-body{
-  box-sizing:border-box;width:100%;height:100dvh;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:#173b60;
+html.app-immersive .screen-bezel {
+  top:8.83947939%; /* 163 / 1844 */
+  height:48.86117137%; /* (1064 - 163) / 1844 */
 }
-.shell{
-  width:min(100vw,46.25813449dvh);max-width:none;
-  height:auto;max-height:100dvh;aspect-ratio:853 / 1844;
-}
-/* The metal bridge fills the original LCD's upper segment in the status bar zone.
-   The screen below retains the EXACT same lower edge, and its 10x20 cell geometry. */
-.ios-metal-header{display:none;}
-html.app-immersive body{padding:0;}
-html.app-immersive .shell{width:min(100vw,46.25813449dvh);max-width:none;max-height:100dvh;}
-html.app-edge-status .ios-metal-header{
-  display:block;position:absolute;z-index:1;
-  left:6.33059789%;width:87.33880422%;
-  top:3.25379610%;
-  height:max(0px,calc(max(3.25379610%,calc(var(--app-safe-top) + 10px)) - 3.25379610%));
-  background:linear-gradient(180deg,#1b344a 0%,#1d3a54 48%,#275174 85%,#427295 96%,#172b3d 100%);
-  box-shadow:inset 0 5px 9px rgba(0,0,0,.28),inset 2px 0 2px rgba(95,146,180,.32),inset -2px 0 2px rgba(5,15,30,.4);
-  border-bottom:2px solid #7895a8;pointer-events:none;
-}
-html.app-edge-status .screen-bezel{
-  top:max(3.25379610%,calc(var(--app-safe-top) + 10px));
-  height:calc(57.70065076% - max(3.25379610%,calc(var(--app-safe-top) + 10px)));
-  z-index:2;
-}
-/* The smaller LCD height gains HUD width. Bound each portrait by available
-   HEIGHT too, preventing the lower score/booster from being clipped. */
-html.app-edge-status .side{
+/* Compress HUD slightly for the shorter fullscreen display while retaining
+   proper square blocks and preserving all six button hit-target positions. */
+html.app-immersive .side {
   gap:clamp(2px,.85cqh,7px);
   padding:clamp(2px,.75cqh,7px) 2% 2px;
 }
-html.app-edge-status .side .preview-shell{width:min(82cqw,20cqh);}
-html.app-edge-status .side .mascot-shell{width:min(84cqw,20cqh);}
-html.app-edge-status .side .readout{gap:2px;}
-html.app-edge-status .side #score,
-html.app-edge-status .side #best{
+html.app-immersive .side .preview-shell{width:min(82cqw,20cqh);}
+html.app-immersive .side .mascot-shell{width:min(84cqw,20cqh);}
+html.app-immersive .side .readout{gap:2px;}
+html.app-immersive .side #score,
+html.app-immersive .side #best{
   --lcd-width:clamp(5px,min(7cqw,2.15cqh),17px);
   --lcd-height:clamp(10px,min(13cqw,4.1cqh),29px);
 }
-html.app-edge-status .side #speed,
-html.app-edge-status .side #level{
+html.app-immersive .side #speed,
+html.app-immersive .side #level{
   --lcd-width:clamp(7px,min(9cqw,2.6cqh),21px);
   --lcd-height:clamp(13px,min(17cqw,5cqh),34px);
 }
-html.app-edge-status .side .matrix-word{height:clamp(7px,min(7.6cqw,2cqh),14px);}
-html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
+html.app-immersive .side .matrix-word{height:clamp(7px,min(7.6cqw,2cqh),14px);}
+html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
 </style>
 </head>
 <body>
 <main class="shell">
-  <div class="ios-metal-header" aria-hidden="true"></div>
   <div class="screen-bezel">
   <section class="game-row" aria-label="Спільний LCD-екран: ігрове поле та показники">
     <div class="board-column">
@@ -423,7 +396,7 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       <div class="hud-divider"></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 47 7" role="img" aria-label="HI-SCORE"><rect x="0" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="28" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="31" y="0" width="1" height="1"/><rect x="32" y="0" width="1" height="1"/><rect x="33" y="0" width="1" height="1"/><rect x="30" y="1" width="1" height="1"/><rect x="34" y="1" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="36" y="0" width="1" height="1"/><rect x="37" y="0" width="1" height="1"/><rect x="38" y="0" width="1" height="1"/><rect x="39" y="0" width="1" height="1"/><rect x="36" y="1" width="1" height="1"/><rect x="40" y="1" width="1" height="1"/><rect x="36" y="2" width="1" height="1"/><rect x="40" y="2" width="1" height="1"/><rect x="36" y="3" width="1" height="1"/><rect x="37" y="3" width="1" height="1"/><rect x="38" y="3" width="1" height="1"/><rect x="39" y="3" width="1" height="1"/><rect x="36" y="4" width="1" height="1"/><rect x="38" y="4" width="1" height="1"/><rect x="36" y="5" width="1" height="1"/><rect x="39" y="5" width="1" height="1"/><rect x="36" y="6" width="1" height="1"/><rect x="40" y="6" width="1" height="1"/><rect x="42" y="0" width="1" height="1"/><rect x="43" y="0" width="1" height="1"/><rect x="44" y="0" width="1" height="1"/><rect x="45" y="0" width="1" height="1"/><rect x="46" y="0" width="1" height="1"/><rect x="42" y="1" width="1" height="1"/><rect x="42" y="2" width="1" height="1"/><rect x="42" y="3" width="1" height="1"/><rect x="43" y="3" width="1" height="1"/><rect x="44" y="3" width="1" height="1"/><rect x="45" y="3" width="1" height="1"/><rect x="42" y="4" width="1" height="1"/><rect x="42" y="5" width="1" height="1"/><rect x="42" y="6" width="1" height="1"/><rect x="43" y="6" width="1" height="1"/><rect x="44" y="6" width="1" height="1"/><rect x="45" y="6" width="1" height="1"/><rect x="46" y="6" width="1" height="1"/></svg></div><div id="best" class="lcd-number" aria-label="Рекорд: 000000">000000</div></div>
       <div class="preview-shell"><canvas id="next" width="100" height="100" aria-label="Наступна фігура"></canvas></div>
-      <div class="mascot-shell"><canvas id="hud-mascot" width="128" height="128" role="img" aria-label="Єнот HUD: радісний стан"></canvas></div>
+      <div class="mascot-shell"><canvas id="hud-mascot" width="128" height="128" role="img" aria-label="Єнот HUD: спокійний стан"></canvas></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 29 7" role="img" aria-label="SPEED"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="28" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/></svg></div><div id="speed" class="lcd-number" aria-label="Швидкість">01</div></div>
       <div class="readout"><div class="matrix-caption"><svg class="matrix-word" viewBox="0 0 29 7" role="img" aria-label="LEVEL"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/></svg></div><div id="level" class="lcd-number" aria-label="Рівень">01</div></div>
       <button type="button" id="laser" class="booster-mini" title="Лазер — очистити найнижчий зайнятий ряд (100 енергії)" aria-label="Використати лазер">
@@ -457,7 +430,7 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
               </section>
             </div>
           </div>
-          <div class="overlay-version" aria-label="Версія гри">version 0.17</div>
+          <div class="overlay-version" aria-label="Версія гри">version 0.18</div>
         </div>
   </section>
   <button id="fullscreen-toggle" type="button" aria-label="На весь екран" aria-pressed="false" title="На весь екран">
@@ -504,7 +477,7 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
     let hudMascotReady=false;
     hudMascotAtlas.onload=()=>{hudMascotReady=true;drawHudMascot(true);};
     hudMascotAtlas.onerror=()=>{hudMascotReady=false;console.warn('DONATE TO DETONATE: HUD mascot atlas not available.');};
-    hudMascotAtlas.src='./hud_raccoon_atlas.png';
+    hudMascotAtlas.src='./raccoon_anim_atlas.png?v=0.18';
     const SHAPES={
       I:[[0,1],[1,1],[2,1],[3,1]],
       O:[[1,0],[2,0],[1,1],[2,1]],
@@ -563,32 +536,39 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       el.setAttribute('data-value',raw);
     }
 
-    // HUD reacts exclusively to locked blocks already in the grid.
-    // The currently falling piece, including its ghost projection, must not
-    // affect the raccoon's mood until the piece locks in place.
-    function getOccupiedHeightRatio(){
-      if(!Array.isArray(grid))return 0;
-      for(let y=0;y<ROWS;y++){
-        if(grid[y]&&grid[y].some(Boolean))return (ROWS-y)/ROWS;
-      }
-      return 0;
+    // Animated mascot: idle loops; worried/angry trigger ON PIECE LOCK; happy ON ROW CLEAR.
+    // Landing % is height of the piece's top cell above the BOTTOM of the 20-row field.
+    const MASCOT_STATES={
+      idle:{row:0,label:'Єнот HUD: спокійний стан'},
+      worried:{row:1,label:'Єнот HUD: занепокоєний стан'},
+      angry:{row:2,label:'Єнот HUD: злий стан'},
+      happy:{row:3,label:'Єнот HUD: радісний стан'}
+    };
+    const MASCOT_FRAME_MS=1000/6, MASCOT_REACTION_MS=1000;
+    let mascotMode='idle',mascotElapsed=0,mascotDrawMode='',mascotDrawFrame=-1;
+    function mascotReact(mode){
+      if(!MASCOT_STATES[mode]||mode==='idle')return;
+      mascotMode=mode;mascotElapsed=0;drawHudMascot(true);
     }
-    function getHudMoodIndex(){
-      const ratio=getOccupiedHeightRatio();
-      if(ratio<=0.25)return 0;
-      if(ratio<=0.5)return 1;
-      return 2;
+    function mascotReset(){mascotMode='idle';mascotElapsed=0;drawHudMascot(true);}
+    function mascotAdvance(dt){
+      if(state!=='playing')return; // Pausing freezes the animation frame.
+      mascotElapsed+=dt;
+      if(mascotMode!=='idle'&&mascotElapsed>=MASCOT_REACTION_MS){
+        mascotMode='idle';mascotElapsed=0;
+      }
+      drawHudMascot();
     }
     function drawHudMascot(force=false){
       if(!mctx||!hudMascotCanvas)return;
+      const spec=MASCOT_STATES[mascotMode];
+      const frame=Math.floor(mascotElapsed/MASCOT_FRAME_MS)%6;
+      if(!force&&mascotDrawMode===mascotMode&&mascotDrawFrame===frame)return;
+      mascotDrawMode=mascotMode;mascotDrawFrame=frame;
+      hudMascotCanvas.setAttribute('aria-label',spec.label);
       mctx.imageSmoothingEnabled=false;
-      mctx.clearRect(0,0,hudMascotCanvas.width,hudMascotCanvas.height);
-      const mood=getHudMoodIndex();
-      const labels=['Єнот HUD: радісний стан','Єнот HUD: занепокоєний стан','Єнот HUD: злий стан'];
-      hudMascotCanvas.setAttribute('aria-label',labels[mood]||labels[0]);
-      if(!hudMascotReady)return;
-      const sx=mood*128;
-      mctx.drawImage(hudMascotAtlas,sx,0,128,128,0,0,128,128);
+      mctx.clearRect(0,0,128,128);
+      if(hudMascotReady)mctx.drawImage(hudMascotAtlas,frame*128,spec.row*128,128,128,0,0,128,128);
     }
 
     const canvas=$('board'),ctx=canvas.getContext('2d');
@@ -608,47 +588,16 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       window.matchMedia('(display-mode: fullscreen)').matches ||
       window.navigator.standalone===true;
     const isIPhone=/(iPhone|iPod)/i.test(navigator.userAgent);
-    // Two visual modes share one game engine and one set of assets:
-    // - browser mode: the original shell geometry, no metal bridging;
-    // - installed PWA / Fullscreen API: immersive mode. On an edge-to-edge iPhone
-    //   a steel bridge replaces ONLY the topmost LCD area under system chrome.
-    // Some iOS standalone PWAs already start BELOW the safe area. Detect this
-    // before bridging so the status-area offset cannot be applied twice.
+    // Keep one game engine and switch the *whole original PNG* by display mode.
+    // Browser tabs use shell.png; installed PWA / Fullscreen API use
+    // shell-fullscreen.png, including its built-in blue status-area extension.
     const fullscreenIsActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
-    function readSafeInsets(){
-      const probe=document.createElement('div');
-      probe.style.cssText='position:fixed;left:-100px;top:-100px;padding-top:env(safe-area-inset-top, 0px);padding-bottom:env(safe-area-inset-bottom, 0px);visibility:hidden;pointer-events:none;';
-      document.body.appendChild(probe);
-      const style=getComputedStyle(probe);
-      const top=parseFloat(style.paddingTop)||0;
-      const bottom=parseFloat(style.paddingBottom)||0;
-      probe.remove();
-      return {top,bottom};
-    }
+    const immersiveIsActive=()=>installedWebApp||fullscreenIsActive()||
+      window.matchMedia('(display-mode: standalone)').matches||
+      window.matchMedia('(display-mode: fullscreen)').matches||
+      window.navigator.standalone===true;
     function syncLayoutMode(){
-      const immersive=installedWebApp||fullscreenIsActive()||
-        window.matchMedia('(display-mode: standalone)').matches||
-        window.matchMedia('(display-mode: fullscreen)').matches;
-      document.documentElement.classList.toggle('app-immersive',immersive);
-      // Only edge-to-edge iPhone displays require metal behind the clock/island.
-      // Ordinary browser tabs and already-inset PWA viewports retain the
-      // original LCD bounds and get NO new top spacing.
-      let needsBridge=false;
-      if(immersive&&isIPhone){
-        const {top,bottom}=readSafeInsets();
-        const screenHeight=Math.max(screen.width,screen.height);
-        const screenWidth=Math.min(screen.width,screen.height);
-        const portrait=window.innerHeight>window.innerWidth&&screenHeight/screenWidth>1.7;
-        const edgeToEdge=window.innerHeight>=screenHeight*.965;
-        needsBridge=portrait&&edgeToEdge;
-        const fallbackStatusHeight=screenHeight/screenWidth<1.9?'24px':'59px';
-        document.documentElement.style.setProperty('--pwa-safe-top-fallback',needsBridge&&top<8?fallbackStatusHeight:'0px');
-        document.documentElement.style.setProperty('--pwa-safe-bottom-fallback',needsBridge&&bottom<8?'24px':'0px');
-      }else{
-        document.documentElement.style.removeProperty('--pwa-safe-top-fallback');
-        document.documentElement.style.removeProperty('--pwa-safe-bottom-fallback');
-      }
-      document.documentElement.classList.toggle('app-edge-status',needsBridge);
+      document.documentElement.classList.toggle('app-immersive',immersiveIsActive());
     }
     syncLayoutMode();
     const iosInstallHint=$('ios-install-hint');
@@ -658,19 +607,28 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
     const fullscreenButton=$('fullscreen-toggle');
     const fullscreenNotice=$('fullscreen-notice');
     const isFullscreen=fullscreenIsActive;
+    // Previous versions left the status overlay indefinitely on installed iPhones.
+    const FULLSCREEN_NOTICE_MS=2500;
+    let fullscreenNoticeTimer=null;
+    function hideFullscreenNotice(){
+      if(fullscreenNoticeTimer!==null){clearTimeout(fullscreenNoticeTimer);fullscreenNoticeTimer=null;}
+      fullscreenNotice.hidden=true;
+    }
     function fullscreenMessage(message){
+      hideFullscreenNotice();
       fullscreenNotice.textContent=message;
       fullscreenNotice.hidden=false;
+      fullscreenNoticeTimer=setTimeout(hideFullscreenNotice,FULLSCREEN_NOTICE_MS);
     }
     function syncFullscreenButton(){
       syncLayoutMode();
-      const active=isFullscreen()||installedWebApp;
+      const active=immersiveIsActive();
       fullscreenButton.setAttribute('aria-pressed',String(active));
       fullscreenButton.setAttribute('aria-label',active?'Вийти з повного екрана':'На весь екран');
       fullscreenButton.title=active?'Повний екран увімкнено':'На весь екран';
     }
     function toggleFullscreen(){
-      fullscreenNotice.hidden=true;
+      hideFullscreenNotice();
       if(isFullscreen()){
         const exit=document.exitFullscreen||document.webkitExitFullscreen;
         if(typeof exit!=='function')return;
@@ -966,6 +924,7 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
     function start(){
       cancelDropPress();
       unlockAudio();effects=[];grid=emptyGrid();bag=[];preview=nextType();score=0;lines=0;level=1;energy=100;fallAccumulator=0;recordAnnounced=false;
+      mascotReset();
       state='playing';$('overlay').classList.add('hidden');
       sound('start');spawn(false);updateHud();draw();
       lastTime=performance.now();
@@ -996,6 +955,8 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       }
     }
     function lock(){
+      // The first (highest) tile of this landed piece determines its board zone.
+      const landingTopY=Math.min(...active.points.map(([,y])=>active.y+y));
       let out=false;
       for(let i=0;i<active.points.length;i++){
         const [cx,cy]=active.points[i];let x=active.x+cx,y=active.y+cy;
@@ -1012,12 +973,17 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
         }
       }
       if(cleared){
+        mascotReact('happy'); // Line clear overrides landing zone.
         burnRows(burned,'clear');sound('clear',cleared);
         score+=[0,100,300,500,800][cleared]*level;
         lines+=cleared;energy=Math.min(100,energy+cleared*25);
         const oldLevel=level;
         level=1+Math.floor(lines/10);
         if(level>oldLevel)sound('levelup');
+      }else{
+        const landingHeight=(ROWS-landingTopY)/ROWS;
+        if(landingHeight>=0.5)mascotReact('angry');
+        else if(landingHeight>=0.25)mascotReact('worried');
       }
       maybeRecord();
       fallAccumulator=0;spawn();updateHud();draw();
@@ -1036,6 +1002,7 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       const clearedCells=grid[row].slice();
       grid.splice(row,1);grid.unshift(Array(COLS).fill(null));
       burnRows([{y:row,cells:clearedCells}],'laser');sound('laser');
+      mascotReact('happy'); // Laser destroys a row as well.
       energy-=POWER_COST;
       // The falling piece remains in place; if the row shift overlaps it, lift it safely.
       if(collide(active)){
@@ -1076,7 +1043,8 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
     }
     function tick(now){
       if(state!=='playing')return;
-      const dt=Math.min(60,now-lastTime);lastTime=now;fallAccumulator+=dt;
+      const dt=Math.max(0,Math.min(60,now-lastTime));lastTime=now;fallAccumulator+=dt;
+      mascotAdvance(dt);
       const interval=Math.max(85,800*Math.pow(.82,level-1));
       if(fallAccumulator>=interval){fallAccumulator=0;if(!move(0,1))lock();}
       draw();frameId=requestAnimationFrame(tick);
@@ -1164,17 +1132,17 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       updateSoundButton();
     });
     $('overlay-action').addEventListener('click',()=>{
-      fullscreenNotice.hidden=true;
+      hideFullscreenNotice();
       if(state==='paused')pause();else start();
     });
     $('pause').addEventListener('click',()=>{if(state==='playing'||state==='paused')pause();});
     $('rotate').addEventListener('click',rotate);
     // Two-stage DOWN button:
     //  - quick press: soft drop (+1 point per cell), repeated rapidly while held;
-    //  - hold for 650 ms: hard drop the SAME active piece.
+    //  - hold for 400 ms: hard drop the SAME active piece.
     // Do not allow an expired hold to drop a newly spawned piece.
     const dropButton=$('drop');
-    const DROP_LONG_MS=650, DROP_REPEAT_DELAY_MS=195, DROP_REPEAT_MS=90;
+    const DROP_LONG_MS=400, DROP_REPEAT_DELAY_MS=150, DROP_REPEAT_MS=90;
     let dropPointer=null,dropPiece=null,dropRepeatDelay=null,dropRepeatTimer=null,dropLongTimer=null;
     function stopDropGesture(){
       clearTimeout(dropRepeatDelay);clearInterval(dropRepeatTimer);clearTimeout(dropLongTimer);
@@ -1195,6 +1163,9 @@ html.app-edge-status .side .booster-mini{min-height:0;padding:2px 1px;}
       softDrop(); // even a very short tap produces one step down
       if(state!=='playing'||active!==dropPiece){stopDropGesture();return;}
       dropRepeatDelay=setTimeout(()=>{
+        if(state!=='playing'||active!==dropPiece){stopDropGesture();return;}
+        softDrop(); // first accelerated step at 150 ms (do not delay until 240 ms)
+        if(state!=='playing'||active!==dropPiece){stopDropGesture();return;}
         dropRepeatTimer=setInterval(()=>{
           if(state!=='playing'||active!==dropPiece){stopDropGesture();return;}
           softDrop();
