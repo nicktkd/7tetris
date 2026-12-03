@@ -1,12 +1,11 @@
 {
   "id": "./",
-  "name": "DONATE TO DETONATE — гра на підтримку ДШВ",
-  "short_name": "DETONATE",
-  "description": "Браузерна аркада на підтримку ДШВ",
+  "name": "DONATE TO DETONATE — МБФ 7-й корпус ДШВ",
+  "short_name": "DONATE TO DETONATE",
+  "description": "Аркадна гра на підтримку українських десантників",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#123353",
   "theme_color": "#123353",
   "icons": [
