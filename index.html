@@ -161,7 +161,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffde9c;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* DONATE TO DETONATE v0.19 — two user-approved 853×1844 PNG shells.
+/* DONATE TO DETONATE v0.20 — two user-approved 853×1844 PNG shells.
    Browser shell: ./shell.png — LCD x54..798, y60..1063.
    Fullscreen/PWA shell: ./shell-fullscreen.png — LCD x54..798, y163..1063.
    Both have identical button centers, same LCD bottom and 10×20 board.
@@ -380,7 +380,7 @@ html.app-immersive .side #level{
 html.app-immersive .side .matrix-word{height:clamp(7px,min(7.6cqw,2cqh),14px);}
 html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
 
-/* v0.19 approved start screen: functional DOM, NEVER a flat screenshot.
+/* v0.20 approved start screen: functional DOM, NEVER a flat screenshot.
    Normal and fullscreen PNG shells stay unchanged; LCD sizes differ. */
 .overlay.show-intro{padding:0!important;background:#10161c!important;}
 .overlay.show-intro>.overlay-inner,.overlay.show-intro>.overlay-version{display:none!important;}
@@ -454,6 +454,173 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
 .ctrl,#sound,#pause,#rotate{clip-path:circle(49% at 50% 50%);-webkit-clip-path:circle(49% at 50% 50%);}
 @media (prefers-reduced-motion:reduce){.intro-play:active{transform:none;}}
 
+
+/* v0.20 — Approved GAME OVER screen (matches the clean start screen).
+   Only three actionable controls: two donations and REPLAY.
+   Score, record and the original ANGRY asset are dynamic, never baked into art. */
+.overlay.show-gameover{padding:0!important;background:#10161c!important;}
+.overlay.show-gameover>.overlay-inner,
+.overlay.show-gameover>.overlay-version,
+.overlay.show-gameover>.intro-screen{display:none!important;}
+.overlay:not(.show-gameover)>.gameover-screen{display:none!important;}
+.gameover-screen{
+  position:relative;display:grid;box-sizing:border-box;
+  width:100%;height:100%;overflow:hidden;
+  grid-template-rows:7% 26% 19% 11% 9% 11% 10% 7%;
+  padding:2.6% 5.4% 1.7%;
+  text-align:center;align-items:stretch;
+  background:radial-gradient(ellipse at 68% 20%,rgba(35,46,59,.23),transparent 49%),#10161c;
+  color:#f2f0ee;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.gameover-screen *{min-width:0;box-sizing:border-box;}
+.over-head{display:flex;align-items:center;gap:1.6cqw;border-bottom:1px solid #354551;
+  font-size:clamp(9px,3.15cqw,21px);letter-spacing:.018em;text-align:left;font-weight:850;white-space:nowrap;}
+.over-accent{display:block;background:#b12837;width:1.3cqw;min-width:3px;height:38%;border-radius:3px;flex:none;}
+.over-hero{display:flex;align-items:center;justify-content:space-between;gap:0;overflow:hidden;}
+.over-hero h1{font-size:clamp(20px,7cqw,54px);line-height:1.01;margin:0;
+  letter-spacing:-.045em;font-weight:900;text-align:left;flex:0 0 51%;color:#f7f0ec;}
+.over-hero img{width:49%;height:100%;display:block;object-fit:contain;object-position:center;
+  image-rendering:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));}
+.over-score{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;}
+.over-score .over-label{font-size:clamp(11px,4.0cqw,28px);line-height:1.15;
+  font-weight:900;color:#b7c1cb;letter-spacing:.025em;}
+.over-score .over-digits{font-size:clamp(42px,13.0cqw,93px);font-weight:950;
+  color:#ffcc18;letter-spacing:.018em;line-height:1.12;white-space:nowrap;
+  font-variant-numeric:tabular-nums;font-feature-settings:'tnum';text-shadow:0 1px 0 #926b07;}
+.over-score .over-digits.compact-number{font-size:clamp(29px,9.5cqw,72px);}
+.over-best{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+.over-best .over-label{font-size:clamp(10px,3.65cqw,24px);font-weight:900;color:#aeb6be;line-height:1.2;}
+.over-best .over-digits{font-size:clamp(26px,8.3cqw,58px);font-weight:950;color:#dfe3e9;
+  line-height:1.17;letter-spacing:.015em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.over-donate-heading{display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font-weight:950;font-size:clamp(15px,5.5cqw,39px);color:#f1eae6;letter-spacing:-.025em;}
+.over-banks{display:flex;align-items:center;justify-content:center;gap:2.3cqw;}
+.over-bank{display:flex;align-items:center;justify-content:center;gap:1cqw;flex:1;
+  height:78%;border-radius:1.6cqw;text-decoration:none;color:white;font-weight:800;
+  font-size:clamp(11px,3.1cqw,23px);line-height:1;border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);}
+.over-bank.privat{background:linear-gradient(120deg,#84d822 0%,#36b84d 51%,#099eb9 100%);}
+.over-bank.mono{background:linear-gradient(180deg,#303540 0%,#151c25 100%);border-color:#5b6574;}
+.over-bank img{display:block;object-fit:contain;max-width:100%;}
+.over-bank.privat img{width:6cqw;height:6cqw;flex:none;}
+.over-bank.mono img{width:52%;height:60%;}
+.over-bank:active{filter:brightness(1.12);transform:translateY(1px);}
+.over-retry{display:flex;align-items:center;justify-content:center;align-self:stretch;
+  width:100%;height:88%;font-weight:900;font-size:clamp(15px,5.3cqw,38px);
+  background:linear-gradient(180deg,#ad1d2c,#7a0d1a);border:1.5px solid #eb5260;
+  box-shadow:inset 0 0 0 1.5px #3f121a,inset 0 2px 0 #d85b65,0 2px 0 rgba(0,0,0,.2);
+  color:#fff;border-radius:2cqw;align-self:center;letter-spacing:.01em;}
+.over-retry:active{filter:brightness(1.12);transform:translateY(1px);}
+.over-footer{display:flex;align-items:center;justify-content:center;color:#adb5be;
+  font-size:clamp(9px,2.65cqw,16px);line-height:1;}
+@media(max-width:350px){
+  .over-hero h1{font-size:6.6cqw;}
+  .over-bank{font-size:3.0cqw;}
+}
+
+
+/* v0.20 unified UI: approved clean start screen matched to GAME OVER.
+   Real HTML controls use the same palette and original user-provided assets. */
+.overlay.show-intro{background:#10161c!important;}
+.intro-screen{
+  display:grid;grid-template-rows:7% 28% 11% 8% 11% 8% 13% 14%;
+  row-gap:0;gap:0;align-items:stretch;
+  padding:2.6% 5.4% 1.7%;
+  background:radial-gradient(ellipse at 68% 20%,rgba(35,46,59,.23),transparent 49%),#10161c;
+}
+.intro-head{font-size:clamp(9px,3.15cqw,21px);border-color:#354551;gap:1.6cqw;}
+.intro-accent{background:#b12837;height:38%;}
+.intro-hero{align-items:center;justify-content:space-between;gap:0;overflow:hidden;}
+.intro-hero-copy{flex:0 0 49%;padding-left:0;}
+.intro-hero h1{font-size:clamp(20px,7.15cqw,54px);font-weight:900;letter-spacing:-.045em;
+  line-height:1.02;color:#f7f0ec;margin:0 0 2.6cqw;}
+.intro-hero p{font-size:clamp(10px,3.23cqw,23px);line-height:1.26;color:#b7c1cb;}
+.intro-sticker{width:51%;height:96%;max-height:96%;object-fit:contain;object-position:center;}
+.intro-play{height:88%;align-self:center;background:linear-gradient(180deg,#ad1d2c,#7a0d1a);
+  border:1.5px solid #eb5260;box-shadow:inset 0 0 0 1.5px #3f121a,inset 0 2px 0 #d85b65,0 2px 0 rgba(0,0,0,.2);
+  border-radius:2cqw;font-size:clamp(15px,5.3cqw,38px);font-weight:900;}
+.intro-section-label{align-self:center;justify-self:center;display:flex;align-items:center;gap:2.2cqw;
+  font-size:clamp(14px,5.0cqw,37px);font-weight:950;letter-spacing:-.025em;
+  line-height:1.1;text-align:center;white-space:nowrap;margin:0;color:#f2f0ee;}
+.intro-section-label::before,.intro-section-label::after{
+  content:'';display:block;width:5.4cqw;height:.6cqw;max-height:3px;background:#f4c229;border-radius:1px;}
+.intro-fund-name{font-size:clamp(12px,4.3cqw,32px);}
+.intro-donates{display:flex;gap:2.3cqw;align-items:center;justify-content:center;}
+.intro-bank{display:flex;align-items:center;justify-content:center;gap:1cqw;
+  flex:1;height:83%;max-width:none;min-width:0;padding:0 1.5cqw;border-radius:1.6cqw;
+  font-size:clamp(11px,3.1cqw,23px);font-weight:800;line-height:1;
+  border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);color:white;}
+.intro-bank.privat{background:linear-gradient(120deg,#84d822 0%,#36b84d 51%,#099eb9 100%);}
+.intro-bank.mono{background:linear-gradient(180deg,#303540 0%,#151c25 100%);border-color:#5b6574;}
+.intro-bank img{display:block;object-fit:contain;max-width:100%;}
+.intro-bank.privat img{width:6cqw;height:6cqw;flex:none;}
+.intro-bank.mono img{width:60%;height:58%;}
+.intro-social-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4cqw;
+  align-items:center;justify-content:center;min-height:0;}
+.intro-icon{width:100%;height:75%;border:1px solid #506173;
+  background:linear-gradient(160deg,#243343,#192733);border-radius:2.0cqw;}
+.intro-icon svg{width:clamp(17px,7.2cqw,40px);height:clamp(17px,7.2cqw,40px);}
+.intro-icon.monobaza img{width:min(66%,9.2cqw);height:min(66%,9.2cqw);border-radius:2cqw;}
+.intro-bottom{position:relative;display:flex;align-items:flex-end;justify-content:space-between;min-height:0;
+  padding:0 0 1.3cqw;}
+.intro-discord-only{display:grid;place-items:center;flex:none;
+  width:clamp(28px,8.8cqw,37px);height:clamp(28px,8.8cqw,37px);
+  background:linear-gradient(180deg,#4259a3,#354b91);color:#fff;
+  border:1px solid #99abe9;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.4);
+  text-decoration:none;}
+.intro-discord-only svg{width:72%;height:72%;}
+.intro-discord-only:active{filter:brightness(1.18);}
+.intro-bottom-spacer{display:block;flex:none;width:clamp(28px,8.8cqw,37px);height:clamp(28px,8.8cqw,37px);}
+.intro-footer{position:absolute;left:50%;bottom:1.1cqw;transform:translateX(-50%);
+  width:68%;display:flex;flex-direction:column;align-items:center;gap:.6cqw;pointer-events:none;}
+.intro-music-hint{font-size:clamp(8px,2.35cqw,14px);color:#ffdb91;line-height:1.17;white-space:normal;max-width:100%;}
+.intro-version{font-size:clamp(9px,2.65cqw,16px);color:#adb5be;}
+.intro-link-notice{bottom:12%;}
+/* Align Discord with the actual Fullscreen control: same 5px inset and 6px bottom. */
+.intro-bottom{position:static;}
+.intro-discord-only{position:absolute;left:5px;bottom:6px;}
+@media(max-width:350px){
+  .intro-hero h1{font-size:6.7cqw;}
+  .intro-fund-name{font-size:4.1cqw;}
+  .intro-bank{font-size:2.9cqw;}
+}
+
+
+/* v0.20 PAUSE: exact approved minimalist menu, no coffee branding or
+   extra action controls. Uses the SAME donation button classes as GAME OVER.
+   The existing physical PAUSE button resumes the game. */
+.overlay.show-pause {padding:0!important;background:#10161c!important;}
+.overlay.show-pause>.overlay-inner,
+.overlay.show-pause>.overlay-version,
+.overlay.show-pause>.intro-screen,
+.overlay.show-pause>.gameover-screen {display:none!important;}
+.overlay:not(.show-pause)>.pause-screen {display:none!important;}
+.pause-screen{
+  position:relative;box-sizing:border-box;width:100%;height:100%;
+  display:grid;grid-template-rows:7% 53% 16% 13% 11%;
+  padding:2.6% 5.4% 1.7%;
+  align-items:stretch;text-align:center;overflow:hidden;color:#f2f0ee;
+  background:radial-gradient(ellipse at 68% 20%,rgba(35,46,59,.23),transparent 49%),#10161c;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.pause-screen * {box-sizing:border-box;min-width:0;}
+.pause-head {display:flex;align-items:center;gap:1.6cqw;
+  border-bottom:1px solid #354551;font-size:clamp(9px,3.15cqw,21px);
+  letter-spacing:.018em;text-align:left;font-weight:850;white-space:nowrap;}
+.pause-accent {display:block;background:#b12837;width:1.3cqw;min-width:3px;height:38%;border-radius:3px;flex:none;}
+.pause-cup-wrap {display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pause-cup {display:block;object-fit:contain;object-position:center;
+  width:min(69%,46cqh);height:95%;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.17));}
+.overlay .pause-question {align-self:center;justify-self:center;margin:0;
+  color:#f7f0ec;font-size:clamp(27px,9.2cqw,68px);
+  font-weight:950;line-height:1.1;letter-spacing:.005em;white-space:nowrap;}
+.pause-banks {width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:2.3cqw;}
+.pause-banks .over-bank {height:78%;}
+.pause-footer {display:flex;align-items:center;justify-content:center;
+  font-size:clamp(9px,2.65cqw,16px);color:#adb5be;line-height:1;}
+
 </style>
 </head>
 <body>
@@ -481,38 +648,57 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
     </aside>
     <div id="overlay" class="overlay show-intro">
       <div id="intro-screen" class="intro-screen" aria-label="Стартове меню DONATE TO DETONATE">
-        <header class="intro-head"><span class="intro-accent"></span><span>DONATE TO DETONATE</span></header>
+        <header class="intro-head"><span class="intro-accent" aria-hidden="true"></span><span>DONATE TO DETONATE</span></header>
         <div class="intro-hero">
           <div class="intro-hero-copy"><h1>Готовий<br>зіграти?</h1><p>Складай лінії,<br>знищуй техніку<br>та підтримуй ДШВ.</p></div>
-          <img class="intro-sticker" src="./raccoon-sticker.png" alt="Єнот-десантник DONATE TO DETONATE" draggable="false">
+          <img class="intro-sticker" src="./raccoon-sticker.png" alt="Усміхнений єнот-десантник у бордовому береті" draggable="false" decoding="async">
         </div>
         <button id="intro-play" class="intro-play" type="button">ПОЧАТИ ГРУ</button>
-        <section class="intro-panel intro-donate" aria-label="Підтримай ДШВ">
-          <h2>ПІДТРИМАЙ ДШВ</h2><p>Твій донат допомагає військовим</p>
-          <div class="intro-donate-buttons">
-            <a href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" class="intro-bank privat" aria-label="Донат через ПриватБанк">ПриватБанк</a>
-            <a href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" class="intro-bank mono" aria-label="Донат через monobank">monobank</a>
+        <h2 class="intro-section-label" id="intro-donate-heading">ПІДТРИМАЙ ДШВ</h2>
+        <nav class="intro-donates" aria-labelledby="intro-donate-heading">
+          <a href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" class="intro-bank privat" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" class="intro-bank mono" aria-label="Донат через monobank"><img src="./mono-wordmark.png" alt="mono"></a>
+        </nav>
+        <h2 class="intro-section-label intro-fund-name" id="intro-fund-heading">МБФ 7-й корпус ДШВ</h2>
+        <nav class="intro-social-icons" aria-labelledby="intro-fund-heading">
+          <a class="intro-icon tg" href="https://t.me/mbf7dshv" target="_blank" rel="noopener noreferrer" aria-label="Telegram фонду" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.4 18.5 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.3c.4-.3-.1-.5-.6-.2L6 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3c.9-.3 2 .2 1.8 1.4Z"/></svg></a>
+          <a class="intro-icon web" href="https://mbf7dshv.org/" target="_blank" rel="noopener noreferrer" aria-label="Сайт фонду" title="Вебсайт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></a>
+          <a class="intro-icon fb" href="https://www.facebook.com/profile.php?id=61579827534730" target="_blank" rel="noopener noreferrer" aria-label="Facebook фонду" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.7 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.4 1.5-1.4h1.6V4.2a20 20 0 0 0-2.3-.1c-2.4 0-4.1 1.5-4.1 4.2v1.9H8v3h2.4V21h3.3Z"/></svg></a>
+          <button id="intro-monobaza" class="intro-icon monobaza" type="button" aria-label="Монобаза фонду — посилання ще не додано" title="Монобаза: посилання очікується"><img src="./monobaza-logo.png" alt="" aria-hidden="true" decoding="async"></button>
+        </nav>
+        <div class="intro-bottom">
+          <a class="intro-discord-only" href="https://discord.gg/VNakfmCUn" target="_blank" rel="noopener noreferrer" aria-label="Discord: повідомити про помилку" title="Побачив баг? Розкажи в Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 5.1a18 18 0 0 0-4.5-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1A18 18 0 0 0 4.2 5.1C1.4 9.1.7 13 1.1 16.8a18 18 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.4-.3c3.6 1.7 7.8 1.7 11.4 0l.4.3-1.9.9 1.2 1.9a18 18 0 0 0 5.5-2.8c.5-4.4-.8-8.3-3.1-11.7ZM8.7 14.5c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5-1.7-1.5-1.7Zm6.6 0c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5 1.7Z"/></svg></a>
+          <div class="intro-footer">
+            <span id="intro-music-hint" class="intro-music-hint">♪ Торкнись екрана, щоб увімкнути музику</span>
+            <div class="intro-version">Версія v0.20</div>
           </div>
-        </section>
-        <section class="intro-panel intro-social" aria-label="Ми в соцмережах">
-          <h2>МИ В СОЦМЕРЕЖАХ</h2>
-          <nav class="intro-icon-row" aria-label="Посилання фонду">
-            <a class="intro-icon tg" href="https://t.me/mbf7dshv" target="_blank" rel="noopener noreferrer" aria-label="Telegram фонду" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.4 18.5 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.3c.4-.3-.1-.5-.6-.2L6 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3c.9-.3 2 .2 1.8 1.4Z"/></svg></a>
-            <a class="intro-icon web" href="https://mbf7dshv.org/" target="_blank" rel="noopener noreferrer" aria-label="Сайт фонду" title="Вебсайт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></a>
-            <a class="intro-icon fb" href="https://www.facebook.com/profile.php?id=61579827534730" target="_blank" rel="noopener noreferrer" aria-label="Facebook фонду" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.7 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.4 1.5-1.4h1.6V4.2a20 20 0 0 0-2.3-.1c-2.4 0-4.1 1.5-4.1 4.2v1.9H8v3h2.4V21h3.3Z"/></svg></a>
-            <button id="intro-monobaza" class="intro-icon monobaza" type="button" aria-label="Монобаза фонду — посилання ще не додано" title="Монобаза: посилання очікується"><img src="./monobaza-logo.png" alt="" aria-hidden="true" decoding="async"></button>
-          </nav>
-        </section>
-        <section class="intro-panel intro-discord" aria-label="Знайшов помилку — Discord">
-          <span>ПОБАЧИВ БАГ? РОЗКАЖИ НАМ В ДІСКОРД</span>
-          <a class="intro-discord-link" href="https://discord.gg/VNakfmCUn" target="_blank" rel="noopener noreferrer" aria-label="Розповісти про баг у Discord" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 5.1a18 18 0 0 0-4.5-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1A18 18 0 0 0 4.2 5.1C1.4 9.1.7 13 1.1 16.8a18 18 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.4-.3c3.6 1.7 7.8 1.7 11.4 0l.4.3-1.9.9 1.2 1.9a18 18 0 0 0 5.5-2.8c.5-4.4-.8-8.3-3.1-11.7ZM8.7 14.5c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5 1.7Zm6.6 0c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5 1.7Z"/></svg></a>
-        </section>
-        <div class="intro-footer">
-          <span id="intro-music-hint" class="intro-music-hint">♪ Торкнись екрана, щоб увімкнути музику</span>
-          <div class="intro-version">Версія v0.19</div>
+          <span class="intro-bottom-spacer" aria-hidden="true"></span>
         </div>
         <div id="intro-link-notice" class="intro-link-notice" role="status" aria-live="polite" hidden></div>
       </div>
+      <section id="gameover-screen" class="gameover-screen" aria-label="Екран програшу DONATE TO DETONATE">
+        <div class="over-head"><span class="over-accent" aria-hidden="true"></span>DONATE TO DETONATE</div>
+        <div class="over-hero"><h1>ГРУ<br>ЗАВЕРШЕНО</h1><img src="./raccoon-angry.png" alt="Розлючений єнот-десантник у бордовому береті" decoding="async"></div>
+        <div class="over-score"><span class="over-label">ТВОЇ ОЧКИ</span><strong id="gameover-score" class="over-digits">000000</strong></div>
+        <div class="over-best"><span class="over-label">РЕКОРД</span><strong id="gameover-best" class="over-digits">000000</strong></div>
+        <div class="over-donate-heading">ПІДТРИМАЙ ДШВ</div>
+        <div class="over-banks">
+          <a class="over-bank privat" href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a class="over-bank mono" href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
+        </div>
+        <button id="gameover-retry" class="over-retry" type="button">ЗІГРАТИ ЩЕ</button>
+        <div class="over-footer">Версія v0.20</div>
+      </section>
+      <section id="pause-screen" class="pause-screen" aria-label="Екран паузи DONATE TO DETONATE">
+        <div class="pause-head"><span class="pause-accent" aria-hidden="true"></span>DONATE TO DETONATE</div>
+        <div class="pause-cup-wrap"><img class="pause-cup" src="./coffee-pixel.png" alt="Піксельна чашка гарячої кави" decoding="async" draggable="false"></div>
+        <h1 class="pause-question">ПО КАВІ?</h1>
+        <nav class="pause-banks over-banks" aria-label="Підтримати збір донатом">
+          <a class="pause-bank over-bank privat" href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a class="pause-bank over-bank mono" href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" aria-label="Донат через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
+        </nav>
+        <div class="pause-footer">Версія v0.20</div>
+      </section>
       <div class="overlay-inner">
         <div class="tag" id="overlay-tag">DONATE TO DETONATE</div>
         <h1 id="overlay-title">Пауза</h1>
@@ -535,7 +721,7 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
           </section>
         </div>
       </div>
-      <div class="overlay-version" aria-label="Версія гри">version 0.19</div>
+      <div class="overlay-version" aria-label="Версія гри">version 0.20</div>
     </div>
   <button id="fullscreen-toggle" type="button" aria-label="На весь екран" aria-pressed="false" title="На весь екран">
     <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6"/></svg>
@@ -690,6 +876,7 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
     renderLCD('best',best);
     $('overlay-socials').hidden=false;
     $('intro-play').addEventListener('click',()=>{hideFullscreenNotice();start();});
+    $('gameover-retry').addEventListener('click',()=>{hideFullscreenNotice();start();});
     let introNoticeTimer=null;
     $('intro-monobaza').addEventListener('click',()=>{
       const n=$('intro-link-notice');
@@ -1182,7 +1369,7 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
       stopMenuMusic(.9);
       effects=[];grid=emptyGrid();bag=[];preview=nextType();score=0;lines=0;level=1;energy=100;fallAccumulator=0;recordAnnounced=false;
       mascotReset();
-      state='playing';$('overlay').classList.remove('show-intro');$('overlay').classList.add('hidden');
+      state='playing';$('overlay').classList.remove('show-intro','show-gameover','show-pause');$('overlay').classList.add('hidden');
       updateMenuMusicHint();
       sound('start');spawn(false);updateHud();draw();
       lastTime=performance.now();
@@ -1275,8 +1462,14 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
       state='over';sound('over');
       if(score>best){best=score;try{localStorage.setItem('stack_best_v1',String(best));}catch(e){}}
       renderLCD('best',best);
-    $('overlay-socials').hidden=false;
-      showOverlay('КІНЕЦЬ ГРИ','Гру завершено',`Твій результат: ${score.toLocaleString('uk-UA')} очок. Зібрано ліній: ${lines}.`,'Зіграти ще','Ти можеш покращити рекорд',true);
+      const scoreText=String(Math.max(0,Math.trunc(score))).padStart(6,'0');
+      const bestText=String(Math.max(0,Math.trunc(best))).padStart(6,'0');
+      $('gameover-score').textContent=scoreText;
+      $('gameover-best').textContent=bestText;
+      $('gameover-score').classList.toggle('compact-number',scoreText.length>6);
+      $('overlay').classList.remove('show-intro','show-pause');
+      $('overlay').classList.add('show-gameover');
+      $('overlay').classList.remove('hidden');
       updateHud();
     }
     function showOverlay(tag,title,message,action,extra,showSocials=true){
@@ -1285,16 +1478,19 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
       $('overlay-extra').textContent=extra;
       if(iosInstallHint)iosInstallHint.hidden=!(isIPhone&&!installedWebApp&&showSocials);
       $('overlay-socials').hidden=!showSocials;
-      $('overlay').classList.remove('show-intro');
+      $('overlay').classList.remove('show-intro','show-gameover','show-pause');
       $('overlay').classList.remove('hidden');
     }
     function pause(){
       cancelDropPress();
       if(state==='playing'){
         if(!document.hidden)sound('pause');
-        state='paused';showOverlay('ПАУЗА','Перерва','Фігура зачекає. Продовжимо, коли будеш готовий.','Продовжити','Пауза не впливає на рахунок',false);
+        state='paused';
+        $('overlay').classList.remove('show-intro','show-gameover');
+        $('overlay').classList.add('show-pause');
+        $('overlay').classList.remove('hidden');
       }else if(state==='paused'){
-        state='playing';$('overlay').classList.add('hidden');lastTime=performance.now();
+        state='playing';$('overlay').classList.remove('show-pause');$('overlay').classList.add('hidden');lastTime=performance.now();
         sound('resume');
         cancelAnimationFrame(frameId);frameId=requestAnimationFrame(tick);
       }
