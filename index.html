@@ -439,10 +439,6 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
 .intro-music-hint{font-size:clamp(8px,2.35cqw,14px);color:#ffdb91;text-align:center;line-height:1.12;white-space:nowrap;}
 .intro-music-hint[hidden]{display:none!important;}
 .intro-version{font-size:clamp(9px,2.6cqw,16px);color:#b8c0ca;text-align:center;line-height:1.1;}
-.intro-link-notice{position:absolute;z-index:5;left:6%;right:6%;bottom:7%;
-  background:#2a323a;color:#fff;border:1px solid #d4af63;border-radius:6px;padding:8px;
-  box-shadow:0 4px 14px #08090ad0;font-size:clamp(10px,3cqw,15px);text-align:center;}
-.intro-link-notice[hidden]{display:none;}
 /* Precision touch fix: actual visible yellow paint centers measured from
    both original 853x1844 shells, NOT guesses from browser screenshot. */
 #left   {left:19.318%;top:82.985%;width:13.05%;}
@@ -575,7 +571,6 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
   width:68%;display:flex;flex-direction:column;align-items:center;gap:.6cqw;pointer-events:none;}
 .intro-music-hint{font-size:clamp(8px,2.35cqw,14px);color:#ffdb91;line-height:1.17;white-space:normal;max-width:100%;}
 .intro-version{font-size:clamp(9px,2.65cqw,16px);color:#adb5be;}
-.intro-link-notice{bottom:12%;}
 /* Align Discord with the actual Fullscreen control: same 5px inset and 6px bottom. */
 .intro-bottom{position:static;}
 .intro-discord-only{position:absolute;left:5px;bottom:6px;}
@@ -656,25 +651,24 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
         <button id="intro-play" class="intro-play" type="button">ПОЧАТИ ГРУ</button>
         <h2 class="intro-section-label" id="intro-donate-heading">ПІДТРИМАЙ ДШВ</h2>
         <nav class="intro-donates" aria-labelledby="intro-donate-heading">
-          <a href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" class="intro-bank privat" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
-          <a href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" class="intro-bank mono" aria-label="Донат через monobank"><img src="./mono-wordmark.png" alt="mono"></a>
+          <a href="https://next.privat24.ua/env/donate/594207b0" target="_blank" rel="noopener noreferrer" class="intro-bank privat" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a href="https://send.monobank.ua/jar/7Z15TbkhQP" target="_blank" rel="noopener noreferrer" class="intro-bank mono" aria-label="Донат через monobank"><img src="./mono-wordmark.png" alt="mono"></a>
         </nav>
         <h2 class="intro-section-label intro-fund-name" id="intro-fund-heading">МБФ 7-й корпус ДШВ</h2>
         <nav class="intro-social-icons" aria-labelledby="intro-fund-heading">
           <a class="intro-icon tg" href="https://t.me/mbf7dshv" target="_blank" rel="noopener noreferrer" aria-label="Telegram фонду" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.4 18.5 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.3c.4-.3-.1-.5-.6-.2L6 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3c.9-.3 2 .2 1.8 1.4Z"/></svg></a>
           <a class="intro-icon web" href="https://mbf7dshv.org/" target="_blank" rel="noopener noreferrer" aria-label="Сайт фонду" title="Вебсайт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></a>
           <a class="intro-icon fb" href="https://www.facebook.com/profile.php?id=61579827534730" target="_blank" rel="noopener noreferrer" aria-label="Facebook фонду" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.7 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.4 1.5-1.4h1.6V4.2a20 20 0 0 0-2.3-.1c-2.4 0-4.1 1.5-4.1 4.2v1.9H8v3h2.4V21h3.3Z"/></svg></a>
-          <button id="intro-monobaza" class="intro-icon monobaza" type="button" aria-label="Монобаза фонду — посилання ще не додано" title="Монобаза: посилання очікується"><img src="./monobaza-logo.png" alt="" aria-hidden="true" decoding="async"></button>
+          <a id="intro-monobaza" class="intro-icon monobaza" href="https://base.monobank.ua/7sLpoMjJFn1k1g" target="_blank" rel="noopener noreferrer" aria-label="Монобаза фонду" title="Монобаза фонду"><img src="./monobaza-logo.png" alt="" aria-hidden="true" decoding="async"></a>
         </nav>
         <div class="intro-bottom">
           <a class="intro-discord-only" href="https://discord.gg/VNakfmCUn" target="_blank" rel="noopener noreferrer" aria-label="Discord: повідомити про помилку" title="Побачив баг? Розкажи в Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.8 5.1a18 18 0 0 0-4.5-1.4l-.5 1a16 16 0 0 0-5.6 0l-.5-1A18 18 0 0 0 4.2 5.1C1.4 9.1.7 13 1.1 16.8a18 18 0 0 0 5.5 2.8l1.2-1.9-1.9-.9.4-.3c3.6 1.7 7.8 1.7 11.4 0l.4.3-1.9.9 1.2 1.9a18 18 0 0 0 5.5-2.8c.5-4.4-.8-8.3-3.1-11.7ZM8.7 14.5c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5-1.7-1.5-1.7Zm6.6 0c-.9 0-1.5-.8-1.5-1.7s.6-1.7 1.5-1.7 1.5.8 1.5 1.7-.6 1.7-1.5 1.7Z"/></svg></a>
           <div class="intro-footer">
             <span id="intro-music-hint" class="intro-music-hint">♪ Торкнись екрана, щоб увімкнути музику</span>
-            <div class="intro-version">Версія v0.20</div>
+            <div class="intro-version">Версія v0.21</div>
           </div>
           <span class="intro-bottom-spacer" aria-hidden="true"></span>
         </div>
-        <div id="intro-link-notice" class="intro-link-notice" role="status" aria-live="polite" hidden></div>
       </div>
       <section id="gameover-screen" class="gameover-screen" aria-label="Екран програшу DONATE TO DETONATE">
         <div class="over-head"><span class="over-accent" aria-hidden="true"></span>DONATE TO DETONATE</div>
@@ -683,21 +677,21 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
         <div class="over-best"><span class="over-label">РЕКОРД</span><strong id="gameover-best" class="over-digits">000000</strong></div>
         <div class="over-donate-heading">ПІДТРИМАЙ ДШВ</div>
         <div class="over-banks">
-          <a class="over-bank privat" href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
-          <a class="over-bank mono" href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
+          <a class="over-bank privat" href="https://next.privat24.ua/env/donate/594207b0" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a class="over-bank mono" href="https://send.monobank.ua/jar/7Z15TbkhQP" target="_blank" rel="noopener noreferrer" aria-label="Підтримати ДШВ через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
         </div>
         <button id="gameover-retry" class="over-retry" type="button">ЗІГРАТИ ЩЕ</button>
-        <div class="over-footer">Версія v0.20</div>
+        <div class="over-footer">Версія v0.21</div>
       </section>
       <section id="pause-screen" class="pause-screen" aria-label="Екран паузи DONATE TO DETONATE">
         <div class="pause-head"><span class="pause-accent" aria-hidden="true"></span>DONATE TO DETONATE</div>
         <div class="pause-cup-wrap"><img class="pause-cup" src="./coffee-pixel.png" alt="Піксельна чашка гарячої кави" decoding="async" draggable="false"></div>
         <h1 class="pause-question">ПО КАВІ?</h1>
         <nav class="pause-banks over-banks" aria-label="Підтримати збір донатом">
-          <a class="pause-bank over-bank privat" href="https://next.privat24.ua/env/donate/f6e0b5ef" target="_blank" rel="noopener noreferrer" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
-          <a class="pause-bank over-bank mono" href="https://send.monobank.ua/jar/6eenogHyzr" target="_blank" rel="noopener noreferrer" aria-label="Донат через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
+          <a class="pause-bank over-bank privat" href="https://next.privat24.ua/env/donate/594207b0" target="_blank" rel="noopener noreferrer" aria-label="Донат через ПриватБанк"><img src="./privat-glyph.png" alt="" aria-hidden="true">ПриватБанк</a>
+          <a class="pause-bank over-bank mono" href="https://send.monobank.ua/jar/7Z15TbkhQP" target="_blank" rel="noopener noreferrer" aria-label="Донат через монобанку"><img src="./mono-wordmark.png" alt="mono"></a>
         </nav>
-        <div class="pause-footer">Версія v0.20</div>
+        <div class="pause-footer">Версія v0.21</div>
       </section>
       <div class="overlay-inner">
         <div class="tag" id="overlay-tag">DONATE TO DETONATE</div>
@@ -721,7 +715,7 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
           </section>
         </div>
       </div>
-      <div class="overlay-version" aria-label="Версія гри">version 0.20</div>
+      <div class="overlay-version" aria-label="Версія гри">version 0.21</div>
     </div>
   <button id="fullscreen-toggle" type="button" aria-label="На весь екран" aria-pressed="false" title="На весь екран">
     <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6"/></svg>
@@ -877,13 +871,6 @@ html.app-immersive .side .booster-mini{min-height:0;padding:2px 1px;}
     $('overlay-socials').hidden=false;
     $('intro-play').addEventListener('click',()=>{hideFullscreenNotice();start();});
     $('gameover-retry').addEventListener('click',()=>{hideFullscreenNotice();start();});
-    let introNoticeTimer=null;
-    $('intro-monobaza').addEventListener('click',()=>{
-      const n=$('intro-link-notice');
-      n.textContent='Посилання на Монобазу фонду поки не додано.';
-      n.hidden=false;clearTimeout(introNoticeTimer);
-      introNoticeTimer=setTimeout(()=>{n.hidden=true;},2600);
-    });
 
     // Safari on iPhone does not expose reliable element fullscreen for this game.
     // Adding the site to Home Screen enables standalone app presentation instead.
